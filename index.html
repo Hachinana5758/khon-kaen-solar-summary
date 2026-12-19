@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>สรุปแผนโซลาร์เซลล์ 3 kW · บ้านขอนแก่น</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -101,25 +101,25 @@
     }
   </style>
 </head>
-<body class="warm-beige m-0 p-0">
-  <div class="max-w-5xl mx-auto px-4 sm:px-7 py-5 sm:py-8 space-y-10">
+<body class="warm-beige m-0 p-0 min-h-screen">
+  <!-- TOP NAV (Full-width edge-to-edge) -->
+  <header class="sticky top-0 z-20 w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] bg-[#F3EEE6]/95 backdrop-blur-md border-b border-[var(--line)] flex items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5 shrink-0">
+      <img src="./favicon.svg" alt="Solar 3kW logo" class="w-6 h-6 rounded-md shrink-0" />
+      <span class="text-sm font-bold tracking-tight">โซลาร์บ้านขอนแก่น</span>
+    </div>
+    <nav class="flex items-center gap-5 overflow-x-auto no-scrollbar text-xs font-medium text-[var(--muted)]">
+      <a href="#compare" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">เทียบ 2 เจ้า</a>
+      <a href="#checklist" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">เช็กลิสต์</a>
+      <a href="#policy" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">มติใหม่ 75k</a>
+      <a href="#dossier" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">สเปคทุกเจ้า</a>
+      <a href="#savings" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ขายไฟ &amp; TOU</a>
+      <a href="#roof" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ผังหลังคา</a>
+      <a href="#prices" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">กราฟราคา</a>
+    </nav>
+  </header>
 
-    <!-- TOP NAV -->
-    <header class="sticky top-0 z-20 -mx-4 sm:-mx-7 px-4 sm:px-7 py-3 bg-[#F3EEE6]/92 backdrop-blur-md border-b border-[var(--line)] flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <img src="./favicon.svg" alt="Solar 3kW logo" class="w-6 h-6 rounded-md shrink-0" />
-        <span class="text-sm font-bold tracking-tight">โซลาร์บ้านขอนแก่น</span>
-      </div>
-      <nav class="flex items-center gap-5 overflow-x-auto no-scrollbar text-xs font-medium text-[var(--muted)]">
-        <a href="#compare" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">เทียบ 2 เจ้า</a>
-        <a href="#checklist" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">เช็กลิสต์</a>
-        <a href="#policy" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">มติใหม่ 75k</a>
-        <a href="#dossier" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">สเปคทุกเจ้า</a>
-        <a href="#savings" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ขายไฟ &amp; TOU</a>
-        <a href="#roof" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ผังหลังคา</a>
-        <a href="#prices" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">กราฟราคา</a>
-      </nav>
-    </header>
+  <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-9 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-10">
 
     <!-- HERO SECTION -->
     <section class="card p-6 sm:p-9">
@@ -508,7 +508,7 @@
         </div>
       </div>
 
-      <div id="dossier-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="dossier-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- SECTION 05: EXPORT, BILL SAVINGS & TOU CALCULATOR -->
