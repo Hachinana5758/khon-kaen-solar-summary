@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปแผนโซลาร์เซลล์ 3 kW · บ้านขอนแก่น</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body.warm-beige {
+      --bg: #F3EEE6;
+      --card: #FCFAF6;
+      --tint: #E9E2D6;
+      --ink: #231F1A;
+      --muted: #6C6358;
+      --line: #DDD5C7;
+      --accent: #A05B3E;
+      --sage: #4A6B50;
+      --ochre: #9A702D;
+      --brick: #9E4239;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Thai", "Sukhumvit Set", "Noto Sans Thai", "LINE Seed Sans TH", "Leelawadee UI", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .display-title {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .seg-btn {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--card);
+      font-weight: 600;
+    }
+    .gate-item {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .gate-item:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .gate-item.passed {
+      border-color: var(--sage);
+      background: #F0F4EF;
+    }
+    .gate-item.failed {
+      border-color: var(--brick);
+      background: #F7EDEB;
+    }
+    svg text {
+      font-family: "IBM Plex Sans Thai", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="warm-beige m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-7 py-5 sm:py-8 space-y-10">
+
+    <!-- TOP NAV -->
+    <header class="sticky top-0 z-20 -mx-4 sm:-mx-7 px-4 sm:px-7 py-3 bg-[#F3EEE6]/92 backdrop-blur-md border-b border-[var(--line)] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
+        <span class="text-sm font-bold tracking-tight">โซลาร์บ้านขอนแก่น</span>
+      </div>
+      <nav class="flex items-center gap-5 overflow-x-auto no-scrollbar text-xs font-medium text-[var(--muted)]">
+        <a href="#compare" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">เทียบ 2 เจ้า</a>
+        <a href="#checklist" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">เช็กลิสต์</a>
+        <a href="#policy" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">มติใหม่ 75k</a>
+        <a href="#dossier" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">สเปคทุกเจ้า</a>
+        <a href="#savings" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ขายไฟ &amp; TOU</a>
+        <a href="#roof" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ผังหลังคา</a>
+        <a href="#prices" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">กราฟราคา</a>
+      </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="card p-6 sm:p-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--tint)] text-xs font-medium text-[var(--muted)]">
+            สรุปจากแชท Gemini 145 รอบ · อัปเดต 19 ธ.ค. 2026
+          </div>
+
+          <h1 class="display-title text-3xl sm:text-[42px] text-[var(--ink)]">
+            แผนติดโซลาร์เซลล์<br class="hidden sm:inline" /> 3 kW บ้านขอนแก่น
+          </h1>
+
+          <p class="text-sm sm:text-base text-[var(--muted)] max-w-lg leading-relaxed">
+            ย่อยทุกประเด็นให้อ่านง่ายในหน้าเดียว — ตอนนี้เหลือตัดสินใจแค่ 2 เจ้า:
+            <strong class="text-[var(--ink)] font-semibold">Zodiac (5,250 บ.)</strong> กับ
+            <strong class="text-[var(--sage)] font-semibold">PN Thailand (0 บ.)</strong>
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 pt-2 max-w-md">
+            <div class="bg-[var(--bg)] rounded-xl p-3.5">
+              <div class="num text-xl sm:text-2xl font-bold text-[var(--ink)]">491</div>
+              <div class="text-xs text-[var(--muted)] mt-0.5">หน่วยเฉลี่ย/ด.</div>
+            </div>
+            <div class="bg-[var(--bg)] rounded-xl p-3.5">
+              <div class="num text-xl sm:text-2xl font-bold text-[var(--sage)]">฿75k</div>
+              <div class="text-xs text-[var(--muted)] mt-0.5">อุดหนุนรัฐใหม่</div>
+            </div>
+            <div class="bg-[var(--bg)] rounded-xl p-3.5">
+              <div class="num text-xl sm:text-2xl font-bold text-[var(--accent)]">31 มี.ค.</div>
+              <div class="text-xs text-[var(--muted)] mt-0.5">ปิดรับปี 2570</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Minimal House Solar Illustration -->
+        <div class="lg:col-span-5">
+          <div class="bg-[var(--bg)] rounded-2xl p-4 sm:p-5 border border-[var(--line)]">
+            <svg viewBox="0 0 360 225" class="w-full h-auto" role="img" aria-label="ภาพประกอบบ้านติดตั้งโซลาร์เซลล์ 3 kW">
+              <!-- Soft sun halo -->
+              <circle cx="282" cy="54" r="34" fill="#A05B3E" opacity="0.12" />
+              <circle cx="282" cy="54" r="20" fill="#A05B3E" opacity="0.88" />
+              <!-- Subtle rays -->
+              <g stroke="#A05B3E" stroke-width="1.3" stroke-linecap="round" opacity="0.35" stroke-dasharray="3 5">
+                <line x1="252" y1="70" x2="184" y2="108" />
+                <line x1="270" y1="80" x2="218" y2="118" />
+                <line x1="246" y1="54" x2="146" y2="96" />
+              </g>
+              <!-- Ground line -->
+              <line x1="22" y1="186" x2="338" y2="186" stroke="#CFC5B4" stroke-width="1.2" stroke-linecap="round" />
+              <!-- House roof & body -->
+              <polygon points="56,126 160,72 264,126" fill="#E9E2D6" stroke="#231F1A" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="74" y="126" width="172" height="60" rx="2" fill="#FCFAF6" stroke="#231F1A" stroke-width="1.6" />
+              <!-- Solar panels on roof -->
+              <g fill="#231F1A" stroke="#FCFAF6" stroke-width="1.2">
+                <polygon points="102,115 120,105 134,112 116,122" />
+                <polygon points="124,103 142,93 156,100 138,110" />
+                <polygon points="146,91 164,81 178,88 160,98" />
+                <polygon points="148,113 166,103 180,110 162,120" />
+                <polygon points="170,101 188,91 202,98 184,108" />
+              </g>
+              <!-- Clean windows & door -->
+              <rect x="98" y="143" width="42" height="24" rx="2" fill="#E9E2D6" stroke="#231F1A" stroke-width="1.2" />
+              <line x1="119" y1="143" x2="119" y2="167" stroke="#231F1A" stroke-width="1" />
+              <rect x="184" y="142" width="30" height="44" rx="2" fill="#E9E2D6" stroke="#231F1A" stroke-width="1.2" />
+              <!-- Energy flow indicator -->
+              <path d="M 74 156 L 44 156 L 44 186" fill="none" stroke="#4A6B50" stroke-width="2" stroke-dasharray="4 3" />
+              <circle cx="44" cy="156" r="4" fill="#4A6B50" />
+              <!-- 3 little dogs -->
+              <g fill="#A05B3E">
+                <circle cx="278" cy="178" r="3.6" />
+                <ellipse cx="284" cy="181" rx="5" ry="3.2" />
+                <circle cx="299" cy="179" r="3.2" />
+                <ellipse cx="304" cy="181.5" rx="4.2" ry="2.8" />
+                <circle cx="316" cy="180" r="2.8" />
+                <ellipse cx="320" cy="182" rx="3.8" ry="2.5" />
+              </g>
+              <text x="24" y="28" font-size="11" font-weight="600" fill="#6C6358">ต.บ้านเป็ด อ.เมืองขอนแก่น</text>
+              <text x="24" y="45" font-size="11" font-weight="700" fill="#A05B3E">เปิดแอร์กลางวันให้ 3 แสบ</text>
+              <text x="180" y="209" text-anchor="middle" font-size="11" fill="#6C6358">ระบบ On-Grid 3 kW · แผงรับแสงช่วง 08:00–17:00</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: VISUAL COMPARISON (ZODIAC VS PN) -->
+    <section id="compare" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div class="kicker">01 · เปรียบเทียบคู่ชิง</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">Zodiac vs PN Thailand ใครเด่นด้านไหน</h2>
+        </div>
+        <span class="text-xs px-3 py-1 rounded-full bg-[var(--tint)] text-[var(--ink)] font-medium">ส่วนต่าง 5,250 บาท</span>
+      </div>
+
+      <!-- Scoreboard -->
+      <div class="card overflow-hidden grid grid-cols-11">
+        <div class="col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--ink)] text-[var(--card)]">ล็อกใน กฟภ. แล้ว</span>
+            <h3 class="text-xl sm:text-2xl font-bold mt-2">Zodiac</h3>
+            <p class="text-xs text-[var(--muted)]">Huawei 3K-LB0 + LONGi Hi-MO X10</p>
+          </div>
+          <div class="num text-3xl sm:text-4xl font-bold text-[var(--ink)]">฿5,250</div>
+        </div>
+
+        <div class="col-span-1 flex items-center justify-center bg-[var(--tint)] border-x border-[var(--line)]">
+          <span class="text-xs sm:text-sm font-bold text-[var(--muted)]">VS</span>
+        </div>
+
+        <div class="col-span-5 p-5 sm:p-6 text-right flex flex-col justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--sage)] text-[var(--card)]">รอคุย 3 เงื่อนไข</span>
+            <h3 class="text-xl sm:text-2xl font-bold mt-2">PN Thailand</h3>
+            <p class="text-xs text-[var(--muted)]">Deye 3kW + แผง RAPD (OEM)</p>
+          </div>
+          <div class="num text-3xl sm:text-4xl font-bold text-[var(--sage)]">฿0<span class="text-sm font-medium">*</span></div>
+        </div>
+      </div>
+
+      <!-- Butterfly Duel + Radar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Mirrored Bar Duel -->
+        <div class="lg:col-span-7 card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold pb-3 border-b border-[var(--line)]">
+            <span class="text-[var(--ink)]">← Zodiac</span>
+            <span class="text-[var(--muted)] font-medium">เทียบทีละด้าน</span>
+            <span class="text-[var(--sage)]">PN Thailand →</span>
+          </div>
+
+          <div class="space-y-4 text-xs sm:text-[13px]">
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <span class="text-[var(--muted)] num">5,250 บ.</span>
+                <span class="font-semibold text-[var(--ink)]">ราคาจ่ายสุทธิ</span>
+                <span class="font-semibold text-[var(--sage)]">0 บ. ชนะ ✓</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 h-2.5">
+                <div class="flex justify-end bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--ink)]/45 rounded-full" style="width:45%"></div></div>
+                <div class="flex justify-start bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--sage)] rounded-full" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-semibold text-[var(--ink)]">✓ แบรนด์โลกชนะ</span>
+                <span class="font-semibold text-[var(--ink)]">เกรดฮาร์ดแวร์</span>
+                <span class="text-[var(--muted)]">OEM คุ้มค่า</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 h-2.5">
+                <div class="flex justify-end bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--ink)] rounded-full" style="width:96%"></div></div>
+                <div class="flex justify-start bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--sage)]/50 rounded-full" style="width:68%"></div></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <span class="text-[var(--muted)]">ทุน 1 ลบ.</span>
+                <span class="font-semibold text-[var(--ink)]">ขนาดบริษัท</span>
+                <span class="font-semibold text-[var(--sage)]">ทุน 44 ลบ. ชนะ ✓</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 h-2.5">
+                <div class="flex justify-end bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--ink)]/40 rounded-full" style="width:28%"></div></div>
+                <div class="flex justify-start bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--sage)] rounded-full" style="width:94%"></div></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <span class="text-[var(--muted)]">ไม่มี</span>
+                <span class="font-semibold text-[var(--ink)]">ความปลอดภัย RSD</span>
+                <span class="font-semibold text-[var(--sage)]">แถมฟรี ชนะ ✓</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 h-2.5">
+                <div class="flex justify-end bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--ink)]/30 rounded-full" style="width:20%"></div></div>
+                <div class="flex justify-start bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--sage)] rounded-full" style="width:95%"></div></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <span class="text-[var(--muted)]">ไม่สำรวจ</span>
+                <span class="font-semibold text-[var(--ink)]">สำรวจหน้างาน</span>
+                <span class="font-semibold text-[var(--sage)]">สำรวจฟรี ชนะ ✓</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 h-2.5">
+                <div class="flex justify-end bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--ink)]/25 rounded-full" style="width:15%"></div></div>
+                <div class="flex justify-start bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--sage)] rounded-full" style="width:95%"></div></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-semibold text-[var(--ink)]">✓ สาขาขอนแก่น</span>
+                <span class="font-semibold text-[var(--ink)]">ทีมในพื้นที่</span>
+                <span class="text-[var(--muted)]">รอเช็กอีสาน</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 h-2.5">
+                <div class="flex justify-end bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--ink)] rounded-full" style="width:90%"></div></div>
+                <div class="flex justify-start bg-[var(--tint)] rounded-full overflow-hidden"><div class="h-full bg-[var(--sage)]/40 rounded-full" style="width:45%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--line)] flex justify-between text-xs font-medium">
+            <span>Zodiac นำ <strong class="font-bold">2 ด้าน</strong></span>
+            <span class="text-[var(--sage)]">PN Thailand นำ <strong class="font-bold">4 ด้าน</strong></span>
+          </div>
+        </div>
+
+        <!-- Radar SVG -->
+        <div class="lg:col-span-5 card p-5 sm:p-6 flex flex-col justify-between items-center">
+          <div class="w-full flex items-center justify-between text-xs pb-3 border-b border-[var(--line)]">
+            <span class="font-semibold">ภาพรวมจุดแข็ง 5 มิติ</span>
+            <span class="text-[var(--muted)]">Radar Chart</span>
+          </div>
+
+          <svg viewBox="0 0 300 260" class="w-full max-w-[285px] h-auto my-2" role="img" aria-label="กราฟเรดาร์เทียบจุดแข็ง 5 มิติ">
+            <polygon points="150,48 233.7,108.8 201.7,207.2 98.3,207.2 66.3,108.8" fill="none" stroke="#DDD5C7" stroke-width="1.1" />
+            <polygon points="150,77.3 205.8,117.9 184.5,183.5 115.5,183.5 94.2,117.9" fill="none" stroke="#DDD5C7" stroke-width="1" stroke-dasharray="3 3" />
+            <polygon points="150,106.7 177.9,126.9 167.2,159.7 132.8,159.7 122.1,126.9" fill="none" stroke="#DDD5C7" stroke-width="0.9" stroke-dasharray="3 3" />
+            <g stroke="#DDD5C7" stroke-width="1">
+              <line x1="150" y1="136" x2="150" y2="48" />
+              <line x1="150" y1="136" x2="233.7" y2="108.8" />
+              <line x1="150" y1="136" x2="201.7" y2="207.2" />
+              <line x1="150" y1="136" x2="98.3" y2="207.2" />
+              <line x1="150" y1="136" x2="66.3" y2="108.8" />
+            </g>
+
+            <!-- PN Thailand -->
+            <polygon points="150,48 229.5,110.2 197.6,201.5 126.7,168.0 93.1,117.5" fill="#4A6B50" fill-opacity="0.22" stroke="#4A6B50" stroke-width="2" stroke-linejoin="round" />
+            <!-- Zodiac -->
+            <polygon points="150,87.6 170.9,129.2 165.5,157.4 103.5,200.1 69.6,109.9" fill="#A05B3E" fill-opacity="0.18" stroke="#A05B3E" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round" />
+
+            <g fill="#4A6B50">
+              <circle cx="150" cy="48" r="3.4" />
+              <circle cx="229.5" cy="110.2" r="3.4" />
+              <circle cx="197.6" cy="201.5" r="3.4" />
+              <circle cx="126.7" cy="168.0" r="3.4" />
+              <circle cx="93.1" cy="117.5" r="3.4" />
+            </g>
+            <g fill="#A05B3E">
+              <circle cx="150" cy="87.6" r="3.2" />
+              <circle cx="170.9" cy="129.2" r="3.2" />
+              <circle cx="165.5" cy="157.4" r="3.2" />
+              <circle cx="103.5" cy="200.1" r="3.2" />
+              <circle cx="69.6" cy="109.9" r="3.2" />
+            </g>
+
+            <text x="150" y="31" text-anchor="middle" font-size="11.5" fill="#231F1A" font-weight="600">ราคาคุ้มค่า</text>
+            <text x="241" y="106" text-anchor="start" font-size="11.5" fill="#231F1A" font-weight="600">RSD+สำรวจ</text>
+            <text x="208" y="226" text-anchor="middle" font-size="11.5" fill="#231F1A" font-weight="600">ทุนบริษัท</text>
+            <text x="90" y="226" text-anchor="middle" font-size="11.5" fill="#231F1A" font-weight="600">ทีมในพื้นที่</text>
+            <text x="58" y="106" text-anchor="end" font-size="11.5" fill="#231F1A" font-weight="600">ฮาร์ดแวร์</text>
+          </svg>
+
+          <div class="flex items-center gap-5 text-xs font-medium pt-2">
+            <span class="flex items-center gap-2"><span class="w-3 h-1 rounded-full bg-[var(--sage)] inline-block"></span>PN Thailand</span>
+            <span class="flex items-center gap-2"><span class="w-3 h-1 rounded-full bg-[var(--accent)] inline-block"></span>Zodiac</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Simple Choose-If Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div class="card p-5 border-l-4 border-l-[var(--ink)]">
+          <div class="font-bold text-base">เลือก Zodiac (5,250 บ.) ถ้า…</div>
+          <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">เน้นของแบรนด์โลกอยู่ยาว 20–30 ปี (<strong class="text-[var(--ink)]">Huawei + LONGi X10</strong> ทนเงาดีกว่า) และอุ่นใจที่มีสาขาขอนแก่น</p>
+        </div>
+        <div class="card p-5 border-l-4 border-l-[var(--sage)]">
+          <div class="font-bold text-base text-[var(--sage)]">เลือก PN Thailand (0 บ.) ถ้า…</div>
+          <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">อยากจบ 0 บาทจริง อุ่นใจ<strong class="text-[var(--ink)]">บริษัทใหญ่ทุน 44 ลบ.</strong> ได้สำรวจก่อนติด + แถม RSD ฟรี (ผ่านครบ 3 ข้อ)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE 3-GATE CHECKLIST -->
+    <section id="checklist" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div class="kicker">02 · เช็กลิสต์ตัดสินใจ</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">3 ข้อห้ามหลุด ก่อนย้ายไป PN Thailand</h2>
+        </div>
+        <span class="text-xs text-[var(--muted)]">กดที่การ์ดเพื่อสลับ รอ / ผ่าน / ไม่ผ่าน</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="gate-item p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted)]">ข้อ 1</span>
+            <span class="gate-status text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--tint)]">รอคำตอบ</span>
+          </div>
+          <div class="text-base font-bold">0 บาทจบจริงที่ขอนแก่น</div>
+          <p class="text-xs text-[var(--muted)]">ไม่มีค่าเดินทาง หรือค่าเดินสายเพิ่ม</p>
+        </div>
+
+        <div class="gate-item p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted)]">ข้อ 2</span>
+            <span class="gate-status text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--tint)]">รอคำตอบ</span>
+          </div>
+          <div class="text-base font-bold">ได้ Deye รุ่น G05 (20A)</div>
+          <p class="text-xs text-[var(--muted)]">ไม่ใช่รุ่นเก่า 13A + รับได้แผง RAPD</p>
+        </div>
+
+        <div class="gate-item p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted)]">ข้อ 3</span>
+            <span class="gate-status text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--tint)]">รอคำตอบ</span>
+          </div>
+          <div class="text-base font-bold">มีทีมดูแลโซนอีสานจริง</div>
+          <p class="text-xs text-[var(--muted)]">เคลมไวใน 3 ปี ไม่ต้องรอช่างมาไกล</p>
+        </div>
+      </div>
+
+      <div id="gate-verdict" class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+        <div>
+          <strong class="font-bold">คำแนะนำตอนนี้:</strong>
+          <span class="text-[var(--muted)] ml-1">คงสิทธิ์ <strong class="text-[var(--ink)]">Zodiac (P00366)</strong> ไว้ก่อน ระหว่างรอ PN Thailand โทรยืนยัน 3 ข้อนี้</span>
+        </div>
+        <span id="gate-score" class="num text-xs font-semibold px-3 py-1 rounded-full bg-[var(--tint)] shrink-0">ผ่าน 0 / 3</span>
+      </div>
+    </section>
+
+    <!-- SECTION 3: POLICY SHIFT -->
+    <section id="policy" class="space-y-4">
+      <div>
+        <div class="kicker">03 · จุดเปลี่ยนใหญ่</div>
+        <h2 class="display-title text-2xl sm:text-3xl mt-1">มติ ครม. 15 ธ.ค. 2026 ปรับอะไรบ้าง</h2>
+      </div>
+
+      <div class="card p-6 sm:p-7 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-11 gap-4 items-center text-center">
+          <div class="sm:col-span-5 bg-[var(--bg)] rounded-2xl p-5 border border-[var(--line)]">
+            <div class="text-xs font-medium text-[var(--muted)]">กติกาเดิม (พ.ย. 2026)</div>
+            <div class="num text-3xl font-bold mt-1 text-[var(--muted)] line-through">฿50,000</div>
+            <div class="text-xs text-[var(--muted)] mt-1">ขั้นต่ำ 5 kW · ต้องสำรองจ่ายก่อน</div>
+          </div>
+
+          <div class="sm:col-span-1 flex items-center justify-center">
+            <svg viewBox="0 0 36 24" class="w-8 h-5 text-[var(--accent)] rotate-90 sm:rotate-0">
+              <path d="M 3 12 L 29 12 M 22 5 L 30 12 L 22 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="sm:col-span-5 bg-[#F0F4EF] rounded-2xl p-5 border border-[var(--sage)]">
+            <div class="text-xs font-semibold text-[var(--sage)]">มติใหม่ (15 ธ.ค. 2026)</div>
+            <div class="num text-3xl font-bold mt-1 text-[var(--sage)]">฿75,000</div>
+            <div class="text-xs text-[var(--ink)] mt-1">เริ่ม 3 kW · รัฐจ่ายผู้รับเหมาตรง</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-[var(--line)] text-xs sm:text-sm">
+          <div>
+            <div class="font-bold">ดูแล 3-3-3</div>
+            <div class="text-xs text-[var(--muted)] mt-0.5">ติดตั้ง · อัคคีภัย · ล้าง 3 ปี</div>
+          </div>
+          <div>
+            <div class="font-bold">Smart Meter ฟรี</div>
+            <div class="text-xs text-[var(--muted)] mt-0.5">ค่าเชื่อมต่อ ≤ 500 บ.</div>
+          </div>
+          <div>
+            <div class="font-bold">ขายไฟ 2.20 บ./หน่วย</div>
+            <div class="text-xs text-[var(--muted)] mt-0.5">AFCI บังคับ (RSD ทางเลือก)</div>
+          </div>
+          <div>
+            <div class="font-bold">ถึง 31 มี.ค. 2570</div>
+            <div class="text-xs text-[var(--muted)] mt-0.5">โควตารวมสูงสุด 1 ล้านสิทธิ์</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ALL VENDORS DETAILED DOSSIER WITH LOGOS -->
+    <section id="dossier" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="kicker">04 · ทำเนียบสเปคละเอียด</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">สเปค จุดเด่น และโลโก้ของทุกเจ้า</h2>
+        </div>
+        <div class="bg-[var(--tint)] p-1 rounded-full flex items-center gap-1">
+          <button onclick="renderDossier('3kw')" id="dbtn-3kw" class="seg-btn active">3 kW (6 เจ้า)</button>
+          <button onclick="renderDossier('5kw')" id="dbtn-5kw" class="seg-btn">5 kW (6 เจ้า)</button>
+          <button onclick="renderDossier('all')" id="dbtn-all" class="seg-btn">ทั้งหมด</button>
+        </div>
+      </div>
+
+      <div id="dossier-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- SECTION 05: EXPORT, BILL SAVINGS & TOU CALCULATOR -->
+    <section id="savings" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="kicker">05 · ขายไฟคืน · ลดค่าไฟ · TOU ครบวงจร</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">ขายได้กี่บาท ค่าไฟลดเท่าไหร่ ติด TOU คุ้มไหม</h2>
+        </div>
+        <div class="bg-[var(--tint)] p-1 rounded-full flex items-center gap-1">
+          <button onclick="setSolarSize(3)" id="sys-3" class="seg-btn active">3 kW (~350 หน่วย/ด.)</button>
+          <button onclick="setSolarSize(5)" id="sys-5" class="seg-btn">5 kW (~580 หน่วย/ด.)</button>
+        </div>
+      </div>
+
+      <!-- Controls Card -->
+      <div class="card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-[var(--muted)]">เลือกสถานการณ์การใช้ไฟบ้าน</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setBillPreset(491, 75, 44)" id="bp-491" class="seg-btn active border border-[var(--line)]">491 หน่วย (กลางวัน 18k · กลางคืน 9k)</button>
+            <button onclick="setBillPreset(622, 75, 44)" id="bp-622" class="seg-btn border border-[var(--line)]">622 หน่วย (พีกหน้าร้อน)</button>
+            <button onclick="setBillPreset(750, 75, 34)" id="bp-750" class="seg-btn border border-[var(--line)]">750 หน่วย (+EV ชาร์จกลางคืน)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 border-t border-[var(--line)] text-xs">
+          <label class="space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)] font-medium">ใช้ไฟรวม/เดือน</span>
+              <span class="font-bold num text-[var(--ink)]" id="lbl-usage">491 หน่วย</span>
+            </div>
+            <input id="sl-usage" type="range" min="250" max="1000" step="10" value="491" oninput="updateSavings()" class="w-full accent-[#231F1A]" />
+          </label>
+          <label class="space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)] font-medium">ใช้ไฟโซลาร์เองกลางวัน (18k BTU)</span>
+              <span class="font-bold num text-[var(--sage)]" id="lbl-self">75%</span>
+            </div>
+            <input id="sl-self" type="range" min="35" max="90" step="5" value="75" oninput="updateSavings()" class="w-full accent-[#4A6B50]" />
+          </label>
+          <label class="space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)] font-medium">สัดส่วน On-Peak (ก่อนหักโซลาร์)</span>
+              <span class="font-bold num text-[var(--accent)]" id="lbl-onpeak">44%</span>
+            </div>
+            <input id="sl-onpeak" type="range" min="20" max="75" step="2" value="44" oninput="updateSavings()" class="w-full accent-[#A05B3E]" />
+          </label>
+        </div>
+
+        <!-- Visual Energy Split Bar -->
+        <div class="bg-[var(--bg)] rounded-2xl p-4 border border-[var(--line)] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-[var(--ink)]">ไฟที่โซลาร์ผลิตได้เฉลี่ย <span id="sv-gen" class="num font-bold">350</span> หน่วย/เดือน</span>
+            <span class="text-[var(--muted)]">เรทรับซื้อ กฟภ. <strong class="text-[var(--ink)]">2.20 บ./หน่วย</strong> (สัญญา 10 ปี)</span>
+          </div>
+          <div class="w-full h-7 rounded-xl flex overflow-hidden text-[11px] font-semibold num">
+            <div id="sv-bar-self" class="h-full bg-[var(--sage)] text-[var(--card)] flex items-center justify-center transition-all duration-200" style="width:75%">ใช้เอง 262 หน่วย</div>
+            <div id="sv-bar-exp" class="h-full bg-[var(--accent)] text-[var(--card)] flex items-center justify-center transition-all duration-200" style="width:25%">ขายคืน 88 หน่วย</div>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)]">
+            <span>กลางวันแอร์ 18,000 BTU (~0.65 kW) · กลางคืน 9,000 BTU (~0.32 kW)</span>
+            <span>ขายไฟคืนได้ <strong class="text-[var(--accent)] num" id="sv-exp-thb">฿194/ด.</strong> (<span id="sv-exp-yr" class="num">฿2,328/ปี</span>)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Scenario Comparison Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card p-5 space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted)]">① ไม่ติดโซลาร์ (มิเตอร์ปกติ)</div>
+          <div class="num text-3xl font-bold text-[var(--muted)]" id="sc-base-net">฿2,068</div>
+          <div class="text-xs text-[var(--muted)]">เรทใหม่ ก.ย. 2569 (0–200 หน่วย = 3.00 บ.)</div>
+          <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--muted)] num" id="sc-base-yr">รวมทั้งปี ≈ ฿24,816</div>
+        </div>
+
+        <div class="card p-5 space-y-2 border-[var(--sage)] bg-[#F0F4EF]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--sage)]">② โซลาร์ + มิเตอร์ปกติ</span>
+            <span id="norm-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--sage)] text-[var(--card)]">คุ้มสุดตอนนี้</span>
+          </div>
+          <div class="num text-3xl font-bold text-[var(--sage)]" id="sc-norm-net">฿644</div>
+          <div class="text-xs text-[var(--ink)] font-medium num" id="sc-norm-save">ประหยัด + ขายคืนรวม ฿1,424/ด.</div>
+          <div class="pt-2 border-t border-[#CBD7C9] text-xs text-[var(--muted)] num" id="sc-norm-yr">คุ้มลงตัวปีละ ≈ ฿17,088</div>
+        </div>
+
+        <div class="card p-5 space-y-2 border-[var(--line)]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--ink)]">③ โซลาร์ + มิเตอร์ TOU</span>
+            <span id="tou-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ochre)] text-[var(--card)]">แพงกว่า ฿30/ด.</span>
+          </div>
+          <div class="num text-3xl font-bold text-[var(--ink)]" id="sc-tou-net">฿673</div>
+          <div class="text-xs text-[var(--muted)] font-medium num" id="sc-tou-save">ประหยัด + ขายคืนรวม ฿1,395/ด.</div>
+          <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--muted)] num" id="sc-tou-yr">คุ้มลงตัวปีละ ≈ ฿16,740</div>
+        </div>
+      </div>
+
+      <!-- Detailed Breakdown Table -->
+      <div class="card overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold">ตารางแจกแจงค่าไฟละเอียด (เรท กฟภ. ก.ย. 2569 · Ft ม.ค.–เม.ย. 2570 = 0.1623 บ. + VAT 7%)</h3>
+          <span class="text-xs text-[var(--muted)]">เลื่อนขวาบนมือถือ →</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px]">
+            <thead>
+              <tr class="border-b border-[var(--line)] bg-[var(--bg)] text-[var(--muted)]">
+                <th class="py-2.5 px-5 font-medium">รายการคำนวณ</th>
+                <th class="py-2.5 px-4 font-medium text-right">ไม่ติดโซลาร์</th>
+                <th class="py-2.5 px-4 font-medium text-right">โซลาร์ + มิเตอร์ปกติ</th>
+                <th class="py-2.5 px-5 font-medium text-right">โซลาร์ + TOU</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--line)] num" id="savings-tbody"></tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3.5 border-t border-[var(--line)] bg-[var(--bg)] text-xs leading-relaxed" id="tou-verdict"></div>
+      </div>
+
+      <!-- Meter Replacement Fees & Payback Strip (OFFICIAL PEA FEB 23, 2026) -->
+      <div class="card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">ราคาเปลี่ยนมิเตอร์ TOU จริงของ กฟภ. (ประกาศ 23 ก.พ. 2569)</h3>
+          <span class="text-xs text-[var(--muted)]">แหล่งอ้างอิง: pea.co.th</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[#F0F4EF] border border-[#CBD7C9] rounded-xl p-3.5">
+            <div class="font-semibold text-[var(--sage)]">Smart Meter โครงการ 3 kW</div>
+            <div class="num text-xl font-bold text-[var(--sage)] mt-1">ฟรี ฿0</div>
+            <div class="text-[var(--muted)] mt-0.5">ค่าทดสอบเชื่อมต่อ ≤ ฿500 (ลดจากเดิม ฿2,140)</div>
+          </div>
+          <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-3.5">
+            <div class="font-semibold text-[var(--ink)]">เปลี่ยนเป็น TOU แรงต่ำ 1 เฟส</div>
+            <div class="num text-xl font-bold text-[var(--ink)] mt-1">฿3,531 <span class="text-xs font-normal text-[var(--muted)]">(รวม VAT)</span></div>
+            <div class="text-[var(--muted)] mt-0.5">ค่าบริการ <strong>3,300 บ.</strong> ก่อน VAT (3 เฟส = 3,750 บ. / รวม VAT 4,012.50 บ.) · ถูกกว่าใบ MONO เกือบครึ่ง!</div>
+          </div>
+          <div class="bg-[#F7EDEB] border border-[#E5C9C5] rounded-xl p-3.5">
+            <div class="font-semibold text-[var(--brick)]">ขอมิเตอร์ลูกที่ 2 แยก EV</div>
+            <div class="num text-xl font-bold text-[var(--brick)] mt-1">~฿15,300</div>
+            <div class="text-[var(--muted)] mt-0.5">ไม่แนะนำ · ดึงวงจรย่อยจากตู้เมน TOU แทนคุ้มกว่า</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payback Summary Mini Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div class="card p-4">
+          <div class="text-[var(--muted)] font-medium">คืนทุน · PN Thailand (฿0)</div>
+          <div class="text-lg font-bold text-[var(--sage)] mt-0.5">คุ้มตั้งแต่วันแรก</div>
+          <div class="text-[var(--muted)] mt-0.5">ไม่ต้องลงทุนเงินต้น</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-[var(--muted)] font-medium">คืนทุน · Zodiac (฿5,250)</div>
+          <div class="text-lg font-bold text-[var(--ink)] mt-0.5 num" id="pb-zodiac">~3.7 เดือน</div>
+          <div class="text-[var(--muted)] mt-0.5">หลังจากนั้นคือกำไรล้วนๆ 20+ ปี</div>
+        </div>
+        <div class="card p-4">
+          <div class="text-[var(--muted)] font-medium">คืนทุนค่ามิเตอร์ TOU จริง (฿3,531)</div>
+          <div class="text-lg font-bold text-[var(--brick)] mt-0.5 num" id="pb-tou">ยังไม่คุ้ม (รอมี EV)</div>
+          <div class="text-[var(--muted)] mt-0.5">ถ้าติด EV ชาร์จกลางคืนจะเหลือ ~1.1 ปี!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ROOFTOP DIAGRAM -->
+    <section id="roof" class="space-y-4">
+      <div>
+        <div class="kicker">06 · ผังหน้างาน</div>
+        <h2 class="display-title text-2xl sm:text-3xl mt-1">ผังหลังคาจากภาพโดรน &amp; แบตบ้าน</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 card p-5">
+          <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="แผนผังหลังคาโซลาร์เซลล์และต้นมะม่วง">
+            <g transform="translate(382,36)" fill="#6C6358" font-size="10">
+              <circle cx="0" cy="0" r="14" fill="none" stroke="#DDD5C7" stroke-width="1.2" />
+              <text x="-3.5" y="-18">N</text>
+              <text x="-3" y="25">S</text>
+              <text x="18" y="3.5">E</text>
+              <text x="-24" y="3.5">W</text>
+              <line x1="0" y1="-9" x2="0" y2="9" stroke="#231F1A" stroke-width="1.2" />
+              <polygon points="0,-11 -3,-5 3,-5" fill="#A05B3E" />
+            </g>
+            <rect x="118" y="42" width="206" height="126" rx="4" fill="#E9E2D6" stroke="#231F1A" stroke-width="1.5" />
+            <line x1="118" y1="42" x2="172" y2="105" stroke="#CFC5B4" stroke-width="1.2" />
+            <line x1="118" y1="168" x2="172" y2="105" stroke="#CFC5B4" stroke-width="1.2" />
+            <line x1="324" y1="42" x2="270" y2="105" stroke="#CFC5B4" stroke-width="1.2" />
+            <line x1="324" y1="168" x2="270" y2="105" stroke="#CFC5B4" stroke-width="1.2" />
+            <line x1="172" y1="105" x2="270" y2="105" stroke="#231F1A" stroke-width="1.2" stroke-dasharray="4 3" />
+
+            <!-- South: 5 panels -->
+            <g fill="#231F1A" stroke="#FCFAF6" stroke-width="1.2">
+              <rect x="148" y="126" width="26" height="32" rx="2" />
+              <rect x="177" y="126" width="26" height="32" rx="2" />
+              <rect x="206" y="126" width="26" height="32" rx="2" />
+              <rect x="235" y="126" width="26" height="32" rx="2" />
+              <rect x="264" y="126" width="26" height="32" rx="2" />
+            </g>
+            <text x="220" y="188" text-anchor="middle" font-size="11.5" fill="#231F1A" font-weight="600">ทิศใต้ · 5 แผง (ชุดหลัก)</text>
+
+            <!-- East: 3 panels -->
+            <g fill="#A05B3E" stroke="#FCFAF6" stroke-width="1.2" opacity="0.9">
+              <rect x="290" y="62" width="25" height="22" rx="2" />
+              <rect x="290" y="88" width="25" height="22" rx="2" />
+              <rect x="290" y="114" width="25" height="22" rx="2" />
+            </g>
+            <text x="336" y="102" font-size="11" fill="#A05B3E" font-weight="600">ตะวันออก</text>
+            <text x="336" y="117" font-size="10" fill="#6C6358">(+3 แผงตอน 5kW)</text>
+
+            <!-- Mango tree -->
+            <circle cx="64" cy="146" r="32" fill="#4A6B50" opacity="0.18" stroke="#4A6B50" stroke-width="1.5" stroke-dasharray="4 3" />
+            <circle cx="64" cy="146" r="18" fill="#4A6B50" opacity="0.55" />
+            <path d="M 90 130 Q 130 136 156 156 L 106 164 Z" fill="#231F1A" opacity="0.1" />
+            <text x="64" y="196" text-anchor="middle" font-size="11" fill="#4A6B50" font-weight="600">ต้นมะม่วงตะวันตก</text>
+            <text x="64" y="210" text-anchor="middle" font-size="10" fill="#6C6358">วางแผนตัดแต่งเอง</text>
+
+            <text x="16" y="22" font-size="11" font-weight="600" fill="#6C6358">ผังหลังคาจากภาพสำรวจโดรน</text>
+          </svg>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="card p-5 flex-1 flex flex-col justify-center space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--brick)]">ตัดออกแล้ว · แบตเตอรี่บ้าน</div>
+            <div class="num text-xl font-bold">เพิ่มงบ ฿115,000–150,000</div>
+            <p class="text-xs text-[var(--muted)] leading-relaxed">ลดค่าไฟเพิ่ม ~500–650 บ./ด. คืนทุน ~18 ปี (เกินประกัน 10 ปี) ใช้ไฟสำรองพกพาแทนคุ้มกว่า</p>
+          </div>
+          <div class="card p-5 flex-1 flex flex-col justify-center space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--sage)]">แนะนำ · TOU &amp; EV อนาคต</div>
+            <div class="text-xl font-bold">ดึงจากตู้เมนหลัก</div>
+            <p class="text-xs text-[var(--muted)] leading-relaxed">เปลี่ยนมิเตอร์หลักบ้านเป็น TOU แทนขอมิเตอร์ลูกที่ 2 (~15,300 บ.) สำหรับ Changan Nevo Q05 Ultra</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRICE CHART -->
+    <section id="prices" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="kicker">07 · เทียบราคาทุกเจ้า</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">ยอดจ่ายจริงสุทธิ</h2>
+        </div>
+        <div class="bg-[var(--tint)] p-1 rounded-full flex items-center gap-1">
+          <button onclick="renderChart('3kw')" id="cbtn-3kw" class="seg-btn active">เฉพาะ 3 kW</button>
+          <button onclick="renderChart('all')" id="cbtn-all" class="seg-btn">รวม 5 kW เดิม</button>
+        </div>
+      </div>
+
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div id="price-bars" class="space-y-4"></div>
+        <p class="pt-3 border-t border-[var(--line)] text-xs text-[var(--muted)]">
+          หมายเหตุ: ตัด <strong>SC Solar (3 kW)</strong> ออกเพราะให้สำรองจ่ายเต็ม 79,000 บ. · เงินอุดหนุนรัฐใช้ซ้ำกับลดหย่อนภาษี 200,000 บ. ไม่ได้
+        </p>
+      </div>
+    </section>
+
+    <footer class="pt-5 border-t border-[var(--line)] flex flex-col sm:flex-row justify-between gap-2 text-xs text-[var(--muted)]">
+      <span>สรุปจากแชท Gemini “การติดตามประกาศราคาการไฟฟ้า MONO”</span>
+      <span>รอตรวจสอบสัญญา กฟภ. ฉบับอัปเดต 23 ธ.ค. 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    function cycleGate(card) {
+      const next = (parseInt(card.dataset.state, 10) + 1) % 3;
+      card.dataset.state = String(next);
+      card.classList.remove('passed', 'failed');
+      const badge = card.querySelector('.gate-status');
+      if (next === 0) {
+        badge.textContent = 'รอคำตอบ';
+        badge.style.background = 'var(--tint)';
+        badge.style.color = 'var(--ink)';
+      } else if (next === 1) {
+        card.classList.add('passed');
+        badge.textContent = 'ผ่าน ✓';
+        badge.style.background = 'var(--sage)';
+        badge.style.color = 'var(--card)';
+      } else {
+        card.classList.add('failed');
+        badge.textContent = 'ไม่ผ่าน ✕';
+        badge.style.background = 'var(--brick)';
+        badge.style.color = 'var(--card)';
+      }
+      updateGateVerdict();
+    }
+
+    function updateGateVerdict() {
+      const states = Array.from(document.querySelectorAll('.gate-item')).map(c => parseInt(c.dataset.state, 10));
+      const passed = states.filter(s => s === 1).length;
+      const failed = states.filter(s => s === 2).length;
+      const verdict = document.getElementById('gate-verdict');
+      const score = document.getElementById('gate-score');
+      score.textContent = `ผ่าน ${passed} / 3`;
+
+      if (passed === 3) {
+        verdict.style.borderColor = 'var(--sage)';
+        verdict.querySelector('div').innerHTML = `<strong class="font-bold" style="color:var(--sage)">ฟันธง: ย้ายไป PN Thailand (P00666)!</strong> <span class="text-[var(--muted)] ml-1">จ่าย 0 บาทจริง · ทุน 44 ลบ. · สำรวจฟรี · แถม RSD ฟรี</span>`;
+      } else if (failed > 0) {
+        verdict.style.borderColor = 'var(--accent)';
+        verdict.querySelector('div').innerHTML = `<strong class="font-bold" style="color:var(--accent)">ฟันธง: อยู่กับ Zodiac (P00366) ต่อ!</strong> <span class="text-[var(--muted)] ml-1">จ่าย 5,250 บ. ได้ Huawei + LONGi Hi-MO X10 + ทีมขอนแก่น</span>`;
+      } else {
+        verdict.style.borderColor = 'var(--line)';
+        verdict.querySelector('div').innerHTML = `<strong class="font-bold">คำแนะนำตอนนี้:</strong> <span class="text-[var(--muted)] ml-1">คงสิทธิ์ <strong class="text-[var(--ink)]">Zodiac (P00366)</strong> ไว้ก่อน ระหว่างรอ PN Thailand โทรยืนยัน 3 ข้อนี้</span>`;
+      }
+    }
+
+    const data3kw = [
+      { name: 'PN Thailand · Deye + RAPD + RSD', val: 0, note: '฿0 (รอเช็ก)', color: '#4A6B50' },
+      { name: 'Zodiac · Huawei + LONGi X10', val: 5250, note: '฿5,250 (ล็อกแล้ว)', color: '#231F1A' },
+      { name: 'Megawatt · Solis + Trina + RSD', val: 5250, note: '฿5,250', color: '#A05B3E' },
+      { name: 'PM SOLAR+ · Solis + Trina', val: 5250, note: '฿5,250', color: '#7D6E5D' },
+      { name: 'KWC (ขอนแก่น) · TMDA + Trina', val: 5250, note: '฿0–5,250', color: '#B58F6D' }
+    ];
+    const dataAll = [
+      ...data3kw,
+      { name: 'MONO 5.2 kWp (โปรใหม่ หัก 75k)', val: 76940, note: '฿76,940', color: '#A05B3E' },
+      { name: 'MONO 5 kW (QT เดิม หัก 50k)', val: 79470, note: '฿79,470', color: '#7D6E5D' },
+      { name: 'i-SOLAR 5 kW (ลดหย่อนภาษี)', val: 80668, note: '฿80,668', color: '#B58F6D' },
+      { name: 'ANEETECH 5 kW (ลดหย่อนภาษี)', val: 96404, note: '฿96,404', color: '#9E4239' }
+    ];
+
+    function renderChart(mode) {
+      document.getElementById('cbtn-3kw').classList.toggle('active', mode === '3kw');
+      document.getElementById('cbtn-all').classList.toggle('active', mode === 'all');
+      const rows = mode === '3kw' ? data3kw : dataAll;
+      const maxVal = mode === '3kw' ? 6500 : 100000;
+      document.getElementById('price-bars').innerHTML = rows.map(r => {
+        const pct = r.val === 0 ? 2 : Math.max(4, Math.round((r.val / maxVal) * 100));
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-center">
+            <div class="sm:col-span-5 text-xs sm:text-sm font-medium truncate">${r.name}</div>
+            <div class="sm:col-span-5 h-3 bg-[var(--tint)] rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${r.color};"></div>
+            </div>
+            <div class="sm:col-span-2 text-left sm:text-right text-xs num font-medium text-[var(--muted)]">${r.note}</div>
+          </div>`;
+      }).join('');
+    }
+
+    let curWh = 1024, curW = 130, curSt = 'DELTA 2', curLd = 'เน็ต+กล้อง+พัดลม';
+    function setStation(wh, name) {
+      curWh = wh; curSt = name;
+      [1024, 768].forEach(v => document.getElementById('st-' + v).classList.toggle('active', v === wh));
+      updateBat();
+    }
+    function setLoad(w, name) {
+      curW = w; curLd = name;
+      [130, 350, 1450].forEach(v => document.getElementById('ld-' + v).classList.toggle('active', v === w));
+      updateBat();
+    }
+    function updateBat() {
+      const usable = curWh * 0.85;
+      const hrs = usable / curW;
+      const fillPct = Math.min(100, Math.max(8, Math.round((hrs / 7) * 100)));
+      document.getElementById('bat-label').textContent = `${curSt} · ${curLd}`;
+      document.getElementById('bat-wh').textContent = usable.toFixed(1);
+      document.getElementById('bat-hours').textContent = `${hrs.toFixed(1)} ชม.`;
+      document.getElementById('bat-mins').textContent = `${Math.round(hrs * 60)} นาที`;
+      const fill = document.getElementById('bat-fill');
+      fill.style.width = `${fillPct}%`;
+      fill.style.background = hrs >= 2 ? 'var(--sage)' : hrs >= 0.8 ? 'var(--ochre)' : 'var(--brick)';
+    }
+
+    // Vendor SVG Logos (custom crisp vector monograms matching warm beige palette)
+    const vendorLogos = {
+      zodiac: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="Zodiac logo"><rect width="44" height="44" rx="12" fill="#231F1A"/><path d="M13 15h18l-18 14h18" fill="none" stroke="#F3EEE6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="12" r="2.2" fill="#A05B3E"/></svg>`,
+      pn: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="PN Thailand logo"><rect width="44" height="44" rx="12" fill="#4A6B50"/><polygon points="22,8 34,15 34,29 22,36 10,29 10,15" fill="none" stroke="#FCFAF6" stroke-width="1.8"/><text x="22" y="26.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FCFAF6">PN</text></svg>`,
+      megawatt: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="Megawatt logo"><rect width="44" height="44" rx="12" fill="#A05B3E"/><path d="M24 9L13 24h8l-1 11 11-15h-8l1-11z" fill="#FCFAF6"/></svg>`,
+      pmsolar: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="PM Solar Plus logo"><rect width="44" height="44" rx="12" fill="#9A702D"/><circle cx="20" cy="24" r="8" fill="none" stroke="#FCFAF6" stroke-width="2.2"/><path d="M29 12v8M25 16h8" stroke="#FCFAF6" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      kwc: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="KWC logo"><rect width="44" height="44" rx="12" fill="#7D6E5D"/><text x="22" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FCFAF6">KWC</text><line x1="12" y1="31" x2="32" y2="31" stroke="#E9E2D6" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      scsolar: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="SC Solar logo"><rect width="44" height="44" rx="12" fill="#E9E2D6" stroke="#CFC5B4" stroke-width="1.5"/><text x="22" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#6C6358">SC</text></svg>`,
+      mono: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="MONO Energy logo"><rect width="44" height="44" rx="12" fill="#231F1A"/><rect x="10" y="10" width="11" height="24" rx="2" fill="#FCFAF6"/><rect x="23" y="10" width="11" height="11" rx="2" fill="#A05B3E"/><rect x="23" y="23" width="11" height="11" rx="2" fill="#E9E2D6"/></svg>`,
+      isolar: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="i-SOLAR logo"><rect width="44" height="44" rx="12" fill="#5B6E68"/><rect x="11" y="15" width="22" height="14" rx="2" fill="none" stroke="#FCFAF6" stroke-width="1.8"/><line x1="18.3" y1="15" x2="18.3" y2="29" stroke="#FCFAF6" stroke-width="1.2"/><line x1="25.6" y1="15" x2="25.6" y2="29" stroke="#FCFAF6" stroke-width="1.2"/><line x1="11" y1="22" x2="33" y2="22" stroke="#FCFAF6" stroke-width="1.2"/></svg>`,
+      isolarplus: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="I-Solar Plus logo"><rect width="44" height="44" rx="12" fill="#6A5E50"/><circle cx="22" cy="22" r="7" fill="#FCFAF6"/><g stroke="#FCFAF6" stroke-width="2" stroke-linecap="round"><line x1="22" y1="9" x2="22" y2="12"/><line x1="22" y1="32" x2="22" y2="35"/><line x1="9" y1="22" x2="12" y2="22"/><line x1="32" y1="22" x2="35" y2="22"/></g></svg>`,
+      dday: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="DdaySolar logo"><rect width="44" height="44" rx="12" fill="#8C5A3C"/><text x="22" y="26.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FCFAF6">DD</text></svg>`,
+      aneetech: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="ANEETECH logo"><rect width="44" height="44" rx="12" fill="#3B4A42"/><text x="22" y="26.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FCFAF6">AT</text></svg>`,
+      isolarplus_x: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="i-SOLARPLUS logo"><rect width="44" height="44" rx="12" fill="#E9E2D6" stroke="#CFC5B4" stroke-width="1.5"/><text x="22" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#6C6358">iSP</text></svg>`
+    };
+
+    const vendors = [
+      // 3 kW (Dec 15 Cabinet Resolution — 75,000 THB direct to contractor)
+      {
+        group: '3kw',
+        logo: 'zodiac',
+        name: 'Zodiac Computer',
+        meta: 'รหัส P00366 · เพชรบูรณ์ (สาขาขอนแก่น) · ทุน 1 ลบ.',
+        status: 'ล็อกใน กฟภ. แล้ว',
+        statusBg: '#231F1A',
+        statusColor: '#FCFAF6',
+        net: '฿5,250',
+        priceNote: 'รวม VAT 80,250 − รัฐจ่ายตรง 75,000',
+        inverter: 'Huawei SUN2000-3K-LB0 (Hybrid, 2 MPPT, 16A, AI AFCI)',
+        panel: 'LONGi Hi-MO X10 · 630–650W × 5 (HPBC 2.0)',
+        warranty: 'Inverter 10 ปีศูนย์ไทย · ดูแล 3-3-3 (ติดตั้ง/ไฟไหม้/ล้าง)',
+        extras: 'Smart Dongle + Smart Power Sensor · แอป FusionSolar',
+        highlights: ['ฮาร์ดแวร์แบรนด์โลกท็อปสุดทั้งชุด', 'ทนเงาดีกว่า ~70% ลดจุดร้อน', 'มีสาขาและทีมช่างในขอนแก่น', 'ล็อกสิทธิ์ในระบบ กฟภ. เรียบร้อย'],
+        watchout: 'ไม่มี RSD · ไม่สำรวจหน้างานก่อนติด · ทุนบริษัท 1 ลบ.'
+      },
+      {
+        group: '3kw',
+        logo: 'pn',
+        name: 'PN Thailand',
+        meta: 'รหัส P00666 · สมุทรสาคร · เครือทุน 44 ลบ.',
+        status: 'รอคุย 3 ข้อ',
+        statusBg: '#4A6B50',
+        statusColor: '#FCFAF6',
+        net: '฿0*',
+        priceNote: 'รวม VAT 75,000 − รัฐจ่ายตรง 75,000',
+        inverter: 'Deye On-grid 3kW (เช็กรุ่น G05 1 MPPT / 20A)',
+        panel: 'RAPD 600–610W × 5 (N-Type TOPCon Bifacial, OEM)',
+        warranty: 'Inverter 5–10 ปี (รอยืนยัน) · ดูแล 3-3-3',
+        extras: 'แถม RSD ฟรี · สำรวจหน้างานฟรี · แอป Deye Cloud',
+        highlights: ['จ่ายสุทธิ 0 บาท (ดีที่สุดด้านราคา)', 'เครือบริษัทใหญ่ทุน 44 ล้านบาท', 'สำรวจหน้างานฟรีก่อนเจาะหลังคา', 'แถม Rapid Shutdown (RSD) ฟรี'],
+        watchout: 'แผงเป็นเฮาส์แบรนด์ (OEM) มอก.61730-2-2567 · รอเช็กค่าเดินทางขอนแก่น & ทีมอีสาน'
+      },
+      {
+        group: '3kw',
+        logo: 'megawatt',
+        name: 'Megawatt Energy',
+        meta: 'อยุธยา · ตั้งปี 2560 · ทุน 19 ลบ.',
+        status: 'ทางเลือกรอง',
+        statusBg: '#E9E2D6',
+        statusColor: '#231F1A',
+        net: '฿5,250',
+        priceNote: 'ฟรีค่าเดินทางมาขอนแก่น (ตัว Huawei 15,950–26,650 บ.)',
+        inverter: 'Solis S6-GR1P3K-M (1 MPPT, 14A, AFCI)',
+        panel: 'Trina 625W i-TOPCon Dual Glass (Tier 1)',
+        warranty: 'Inverter 10 ปีศูนย์ไทย · ดูแล 3-3-3',
+        extras: 'แถม RSD ฟรี · แอป SolisCloud เสถียรดี',
+        highlights: ['บริษัทใหญ่ทุน 19 ลบ. เปิดมานาน', 'แถม RSD ฟรีและฟรีค่าเดินทางขอนแก่น', 'ได้แผง Tier 1 Dual Glass'],
+        watchout: 'Solis 14A รับกระแสต่ำกว่าแผง Trina (~15A) อาจตัดกระแสแดดจัดเล็กน้อย'
+      },
+      {
+        group: '3kw',
+        logo: 'pmsolar',
+        name: 'PM SOLAR+',
+        meta: 'รหัส P00530 · กรุงเทพฯ · ทุน 60 ลบ.',
+        status: 'บริษัทใหญ่สุด',
+        statusBg: '#E9E2D6',
+        statusColor: '#231F1A',
+        net: '฿5,250',
+        priceNote: 'รวม VAT 80,250 − รัฐจ่ายตรง 75,000',
+        inverter: 'Solis 3 kW On-grid',
+        panel: 'Trina Solar (Tier 1)',
+        warranty: 'Inverter ศูนย์ไทย · ดูแล 3-3-3',
+        extras: 'มาตรฐาน กฟภ. · ทุนจดทะเบียน 60 ลบ.',
+        highlights: ['ทุนจดทะเบียนสูงสุดในกลุ่ม 3 kW (60 ลบ.)', 'ได้ชุดแบรนด์มาตรฐาน Solis + Trina'],
+        watchout: 'ไม่โดดเด่นเท่า Zodiac (Huawei+LONGi) หรือ PN (0 บ.+RSD)'
+      },
+      {
+        group: '3kw',
+        logo: 'kwc',
+        name: 'KWC (ขอนแก่น)',
+        meta: 'รหัส P00391 · ผู้รับเหมาท้องถิ่น จ.ขอนแก่น',
+        status: 'ทีมในพื้นที่',
+        statusBg: '#E9E2D6',
+        statusColor: '#231F1A',
+        net: '฿0–5,250',
+        priceNote: '75,000 บ. (ขึ้นกับรวม VAT หรือยัง)',
+        inverter: 'TMDA (Deye OEM) SUN-3K-G (1 MPPT)',
+        panel: 'Trina 625W × 5 (Tier 1)',
+        warranty: 'ตามเงื่อนไขผู้รับเหมา + ดูแล 3-3-3',
+        extras: 'ทีมช่างในขอนแก่นโดยตรง',
+        highlights: ['อยู่ขอนแก่นโดยตรง ตามงานสะดวก', 'ได้แผง Trina 625W แบรนด์ดัง'],
+        watchout: 'Inverter เป็นรุ่นรีแบรนด์ OEM (TMDA) และยังต้องเช็กเรื่อง VAT'
+      },
+      {
+        group: '3kw',
+        logo: 'scsolar',
+        name: 'SC Solar',
+        meta: 'ปทุมธานี · แพ็กเกจ 3 kW',
+        status: 'คัดออก',
+        statusBg: '#F7EDEB',
+        statusColor: '#9E4239',
+        net: '฿4,000',
+        priceNote: 'แต่บังคับสำรองจ่ายเต็ม 79,000 บ. ก่อน',
+        inverter: 'Huawei SUN2000-3K-LB0',
+        panel: 'AIKO 670W × 5',
+        warranty: 'ตามมาตรฐานโครงการ 3 kW',
+        extras: '—',
+        highlights: ['สเปกแรง: ได้ Huawei + แผง AIKO 670W'],
+        watchout: 'ให้ลูกค้าสำรองจ่าย 79,000 บ. เอง ทั้งที่ กฟภ. จ่ายผู้รับเหมาโดยตรง'
+      },
+
+      // 5 kW (Historical comparison & new 75k promo)
+      {
+        group: '5kw',
+        logo: 'mono',
+        name: 'MONO Energy (โปรใหม่ 5.2 kWp)',
+        meta: 'รหัส P00536 · พิษณุโลก · ทุน 5 ลบ.',
+        status: 'โปรใหม่ 75k',
+        statusBg: '#A05B3E',
+        statusColor: '#FCFAF6',
+        net: '฿76,940',
+        priceNote: 'ราคาตั้ง 151,940 − คืนเงิน PromptPay 75,000',
+        inverter: 'Huawei Hybrid 5 kW + 8× Optimizers',
+        panel: 'LONGi Hi-MO X10 · 650W × 8 (5.20 kWp)',
+        warranty: 'ดูแล 7-7-7 (ติดตั้ง/ไฟไหม้/ล้าง 7 ปี)',
+        extras: 'มี Optimizer รายแผง · ระบบกันเงาสูงสุด',
+        highlights: ['จัดเต็ม Optimizer ครบทั้ง 8 แผง', 'ประกัน/ประกันไฟ/ล้างฟรีนาน 7 ปีเต็ม'],
+        watchout: 'ต้องสำรองจ่ายก้อนใหญ่และรอรับคืนเงิน 75,000 บ.'
+      },
+      {
+        group: '5kw',
+        logo: 'mono',
+        name: 'MONO Energy (QT-20261100260)',
+        meta: 'รหัส P00536 · ใบเสนอราคา 12 พ.ย. 2026',
+        status: 'อ้างอิงเดิม 50k',
+        statusBg: '#E9E2D6',
+        statusColor: '#231F1A',
+        net: '฿79,470',
+        priceNote: '129,470 รวม VAT − คืนเงิน 50,000 เดิม',
+        inverter: 'Huawei SUN2000-5K-LB0 (AI AFCI, 10 ปี)',
+        panel: 'LONGi Hi-MO X10 LR8-66HVD-650M × 8 (ประกัน 15/30 ปี)',
+        warranty: 'ดูแล 7-7-7 · ท่อ Panasonic · ลูกบอลดับเพลิง',
+        extras: 'รวมค่าขออนุญาต กฟภ. + เปลี่ยน TOU (6,300 บ.) + ตาข่ายกันนก',
+        highlights: ['รายการอุปกรณ์ละเอียดชัดเจนมาก', 'รวมเปลี่ยนมิเตอร์ TOU ครบจบในใบเดียว'],
+        watchout: 'หมดอายุใบเสนอราคา 19 พ.ย. 2026 · ยังไม่มี RSD รายแผง'
+      },
+      {
+        group: '5kw',
+        logo: 'isolar',
+        name: 'i-SOLAR',
+        meta: 'แพ็กเกจ 5.16 kWp · เส้นทางลดหย่อนภาษี',
+        status: 'ลดหย่อนภาษี',
+        statusBg: '#E9E2D6',
+        statusColor: '#231F1A',
+        net: '฿80,668',
+        priceNote: '104,218 รวม VAT − คืนภาษี ~23,550 บ.',
+        inverter: 'Growatt 5 kW On-grid',
+        panel: 'JA Solar 645W × 8 (5.16 kWp)',
+        warranty: 'ตามมาตรฐานงานติดตั้ง 5 kW',
+        extras: 'รวมขออนุญาต กฟภ. + มิเตอร์ + วิศวกรเซ็น',
+        highlights: ['ราคาตั้งต้นถูกสุดในกลุ่มลดหย่อนภาษี'],
+        watchout: 'ใช้ซ้ำกับเงินอุดหนุนรัฐไม่ได้ · ประหยัดน้อยกว่าระบบ 3 kW รัฐจ่าย'
+      },
+      {
+        group: '5kw',
+        logo: 'isolarplus',
+        name: 'I-Solar Plus',
+        meta: 'แพ็กเกจ 5.36 kWp · เส้นทางลดหย่อนภาษี',
+        status: 'ลดหย่อนภาษี',
+        statusBg: '#E9E2D6',
+        statusColor: '#231F1A',
+        net: '฿82,253',
+        priceNote: '106,200 รวม VAT − คืนภาษี ~23,947 บ.',
+        inverter: 'Solis 5 kW On-grid',
+        panel: 'AIKO 670W × 8 (5.36 kWp)',
+        warranty: 'ตามมาตรฐานงานติดตั้ง',
+        extras: 'รวมขออนุญาต กฟภ. + มิเตอร์',
+        highlights: ['กำลังวัตต์แผงรวมสูงสุดในกลุ่ม (5.36 kWp)'],
+        watchout: 'คืนทุนช้ากว่าแพ็กเกจ 3 kW โครงการรัฐ 75,000 บ.'
+      },
+      {
+        group: '5kw',
+        logo: 'dday',
+        name: 'DdaySolar',
+        meta: 'แพ็กเกจ 5 kW · เส้นทางลดหย่อนภาษี',
+        status: 'ลดหย่อนภาษี',
+        statusBg: '#E9E2D6',
+        statusColor: '#231F1A',
+        net: '฿90,568',
+        priceNote: '116,593 รวม VAT − คืนภาษี ~26,025 บ.',
+        inverter: 'Sungrow 5 kW',
+        panel: 'กลุ่ม 5 kW มาตรฐาน',
+        warranty: 'ตามมาตรฐานงานติดตั้ง',
+        extras: 'แบรนด์ Inverter Sungrow ยอดนิยม',
+        highlights: ['ได้ Inverter Sungrow แบรนด์ใหญ่ระดับโลก'],
+        watchout: 'ราคาสุทธิสูงกว่าเจ้าอื่นเกือบ 10,000 บาท'
+      },
+      {
+        group: '5kw',
+        logo: 'aneetech',
+        name: 'ANEETECH',
+        meta: 'แพ็กเกจ 5 kW · เส้นทางลดหย่อนภาษี',
+        status: 'ราคาสูงสุด',
+        statusBg: '#F7EDEB',
+        statusColor: '#9E4239',
+        net: '฿96,404',
+        priceNote: '123,888 รวม VAT − คืนภาษีจริง ~27,484 บ.',
+        inverter: 'Huawei 5 kW',
+        panel: 'LONGi 650W × 8',
+        warranty: 'ตามมาตรฐานงานติดตั้ง',
+        extras: 'ฝั่งอุดหนุน 50k เคยดีดราคาไป 162,290 บ.',
+        highlights: ['ได้คู่แบรนด์ Huawei + LONGi เช่นกัน'],
+        watchout: 'ตารางเดิมคำนวณคืนภาษีเกินจริง (30,972 บ.) · ราคาแพงสุด'
+      }
+    ];
+
+    // Authentic Product Brand Vector Logos (Inverters & Solar Panels)
+    const productLogos = {
+      huawei: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 28 22" class="w-5 h-4 shrink-0" aria-label="Huawei"><g fill="#CF0A2C"><path d="M14 13L7.5 3.5C9.3 2.5 11.4 3.5 12.2 5.4L14 13z"/><path d="M14 13L20.5 3.5C18.7 2.5 16.6 3.5 15.8 5.4L14 13z"/><path d="M14 13L3.2 8.2C4 6.5 6.2 6.2 7.8 7.5L14 13z"/><path d="M14 13L24.8 8.2C24 6.5 21.8 6.2 20.2 7.5L14 13z"/><path d="M14 14L2 14.5C2 12.7 3.6 11.4 5.5 11.8L14 14z"/><path d="M14 14L26 14.5C26 12.7 24.4 11.4 22.5 11.8L14 14z"/><path d="M14 15L4.8 19.6C3.8 18.2 4.5 16.5 6.2 16.2L14 15z"/><path d="M14 15L23.2 19.6C24.2 18.2 23.5 16.5 21.8 16.2L14 15z"/></g></svg><span class="text-[11px] font-bold tracking-tight text-[#231F1A]">HUAWEI</span></span>`,
+      deye: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" aria-label="Deye"><circle cx="10" cy="10" r="8" fill="#0066B3"/><path d="M7 6.5h3.2a3.5 3.5 0 0 1 0 7H7v-7z" fill="white"/></svg><span class="text-[11px] font-bold tracking-tight text-[#0066B3]">Deye</span></span>`,
+      solis: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" aria-label="Solis"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#F05A28" stroke-width="2.2"/><path d="M6.5 12.5c2-4 5-4 7-1" fill="none" stroke="#F05A28" stroke-width="2" stroke-linecap="round"/></svg><span class="text-[11px] font-bold tracking-tight text-[#F05A28]">Solis</span></span>`,
+      growatt: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" aria-label="Growatt"><path d="M10 3C6 3 3 6.2 3 10.2c0 3.7 2.8 6.8 6.8 6.8 4 0 7.2-3 7.2-7h-6.8v2.2h3.8c-.6 1.5-2.1 2.5-4 2.5-2.5 0-4.4-2-4.4-4.5S7.5 5.6 10 5.6c1.5 0 2.8.7 3.7 1.8l1.8-1.6C14.1 4 12.2 3 10 3z" fill="#6BBF35"/></svg><span class="text-[11px] font-bold tracking-tight text-[#4A8F1F]">Growatt</span></span>`,
+      sungrow: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" aria-label="Sungrow"><circle cx="10" cy="10" r="4.5" fill="#FF6A00"/><path d="M3 10a7 7 0 0 1 11-5.7" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"/></svg><span class="text-[11px] font-bold tracking-tight text-[#E05A00]">SUNGROW</span></span>`,
+      tmda: `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><span class="w-2 h-2 rounded-full bg-[#0066B3]"></span><span class="text-[11px] font-bold text-[#231F1A]">TMDA</span><span class="text-[10px] text-[var(--muted)]">(Deye OEM)</span></span>`,
+      longi: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#E60012] rotate-45"></span><span class="text-[11px] font-extrabold tracking-tight text-[#E60012]">LONGi</span></span>`,
+      trina: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" aria-label="Trina Solar"><polygon points="2,16 9,4 13,4 6,16" fill="#005BAC"/><polygon points="9,16 14,7 18,7 13,16" fill="#E60012"/></svg><span class="text-[11px] font-bold tracking-tight text-[#005BAC]">Trina<span class="text-[#E60012]">solar</span></span></span>`,
+      jasolar: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" aria-label="JA Solar"><rect x="2" y="3" width="16" height="14" rx="2" fill="#00529B"/><path d="M5 10h10M10 6v8" stroke="#F58220" stroke-width="2"/></svg><span class="text-[11px] font-bold tracking-tight text-[#00529B]">JA SOLAR</span></span>`,
+      aiko: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" aria-label="AIKO"><polygon points="10,2 18,17 14,17 10,9 6,17 2,17" fill="#111111"/></svg><span class="text-[11px] font-extrabold tracking-widest text-[#111111]">AIKO</span></span>`,
+      rapd: `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[var(--line)]"><span class="w-2.5 h-2.5 rounded-full bg-[#4A6B50]"></span><span class="text-[11px] font-bold text-[#231F1A]">RAPD</span><span class="text-[10px] text-[var(--muted)]">(OEM)</span></span>`
+    };
+
+    function getProductBadges(v) {
+      const inv = v.inverter.toLowerCase();
+      const pan = v.panel.toLowerCase();
+      const badges = [];
+      if (inv.includes('huawei')) badges.push(productLogos.huawei);
+      else if (inv.includes('tmda')) badges.push(productLogos.tmda);
+      else if (inv.includes('deye')) badges.push(productLogos.deye);
+      else if (inv.includes('solis')) badges.push(productLogos.solis);
+      else if (inv.includes('growatt')) badges.push(productLogos.growatt);
+      else if (inv.includes('sungrow')) badges.push(productLogos.sungrow);
+
+      if (pan.includes('longi')) badges.push(productLogos.longi);
+      else if (pan.includes('trina')) badges.push(productLogos.trina);
+      else if (pan.includes('ja solar')) badges.push(productLogos.jasolar);
+      else if (pan.includes('aiko')) badges.push(productLogos.aiko);
+      else if (pan.includes('rapd')) badges.push(productLogos.rapd);
+      return badges.join('<span class="text-xs text-[var(--muted)]">+</span>');
+    }
+
+    function renderDossier(filter) {
+      ['3kw', '5kw', 'all'].forEach(k => {
+        document.getElementById('dbtn-' + k).classList.toggle('active', k === filter);
+      });
+      const list = filter === 'all' ? vendors : vendors.filter(v => v.group === filter);
+      document.getElementById('dossier-grid').innerHTML = list.map(v => `
+        <article class="card p-5 flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              ${vendorLogos[v.logo]}
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-bold leading-tight">${v.name}</h3>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:${v.statusBg}; color:${v.statusColor};">${v.status}</span>
+                </div>
+                <p class="text-xs text-[var(--muted)] mt-0.5">${v.meta}</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="num text-xl font-bold leading-none">${v.net}</div>
+              <div class="text-[11px] text-[var(--muted)] mt-1">สุทธิ</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            ${getProductBadges(v)}
+          </div>
+
+          <div class="text-xs text-[var(--muted)] bg-[var(--bg)] rounded-xl px-3 py-2 border border-[var(--line)]">
+            ${v.priceNote}
+          </div>
+
+          <dl class="space-y-2 text-xs">
+            <div class="grid grid-cols-12 gap-2">
+              <dt class="col-span-4 text-[var(--muted)] font-medium">Inverter</dt>
+              <dd class="col-span-8 font-medium text-[var(--ink)]">${v.inverter}</dd>
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+              <dt class="col-span-4 text-[var(--muted)] font-medium">แผงโซลาร์</dt>
+              <dd class="col-span-8 font-medium text-[var(--ink)]">${v.panel}</dd>
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+              <dt class="col-span-4 text-[var(--muted)] font-medium">การรับประกัน</dt>
+              <dd class="col-span-8 text-[var(--ink)]">${v.warranty}</dd>
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+              <dt class="col-span-4 text-[var(--muted)] font-medium">อุปกรณ์/บริการ</dt>
+              <dd class="col-span-8 text-[var(--ink)]">${v.extras}</dd>
+            </div>
+          </dl>
+
+          <div class="pt-3 border-t border-[var(--line)] space-y-2 mt-auto">
+            <div class="flex flex-wrap gap-1.5">
+              ${v.highlights.map(h => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#EFF3EE] text-[#3E5C43]">✓ ${h}</span>`).join('')}
+            </div>
+            <p class="text-[11px] text-[var(--ochre)] leading-relaxed">
+              <strong>ข้อสังเกต:</strong> ${v.watchout}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Electricity Bill, Feed-in Export (2.20 THB/unit) & TOU Calculator
+    // Official PEA rates (Sep 2026 residential tariff + Jan-Apr 2027 Ft + Feb 23, 2026 TOU meter fee)
+    const FT_RATE = 0.1623;
+    const SERVICE_FEE = 24.62;
+    const EXPORT_RATE = 2.20;
+    const TOU_ON = 5.7982;
+    const TOU_OFF = 2.6369;
+    const TOU_METER_FEE = 3300 * 1.07; // 3,531 THB incl. VAT (1-phase low voltage)
+    let solarKw = 3;
+
+    function calcNormalBill(units) {
+      const u = Math.max(0, units);
+      let energy = 0;
+      if (u <= 200) {
+        energy = u * 3.0000;
+      } else if (u <= 400) {
+        energy = 200 * 3.0000 + (u - 200) * 4.1584;
+      } else {
+        energy = 200 * 3.0000 + 200 * 4.1584 + (u - 400) * 4.3583;
+      }
+      const sub = energy + SERVICE_FEE + u * FT_RATE;
+      return sub * 1.07;
+    }
+
+    function calcTouBill(onPeakUnits, offPeakUnits) {
+      const onU = Math.max(0, onPeakUnits);
+      const offU = Math.max(0, offPeakUnits);
+      const totalU = onU + offU;
+      const energy = onU * TOU_ON + offU * TOU_OFF;
+      const sub = energy + SERVICE_FEE + totalU * FT_RATE;
+      return sub * 1.07;
+    }
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function setSolarSize(kw) {
+      solarKw = kw;
+      document.getElementById('sys-3').classList.toggle('active', kw === 3);
+      document.getElementById('sys-5').classList.toggle('active', kw === 5);
+      updateSavings();
+    }
+
+    function setBillPreset(usage, selfPct, onPeakPct) {
+      document.getElementById('sl-usage').value = usage;
+      document.getElementById('sl-self').value = selfPct;
+      document.getElementById('sl-onpeak').value = onPeakPct;
+      [491, 622, 750].forEach(v => {
+        const el = document.getElementById('bp-' + v);
+        if (el) el.classList.toggle('active', v === usage);
+      });
+      updateSavings();
+    }
+
+    function updateSavings() {
+      const usage = parseFloat(document.getElementById('sl-usage').value) || 491;
+      const selfPct = parseFloat(document.getElementById('sl-self').value) || 75;
+      const onPeakPct = parseFloat(document.getElementById('sl-onpeak').value) || 44;
+
+      document.getElementById('lbl-usage').textContent = `${fmt(usage)} หน่วย`;
+      document.getElementById('lbl-self').textContent = `${selfPct}%`;
+      document.getElementById('lbl-onpeak').textContent = `${onPeakPct}%`;
+
+      const solarGen = solarKw === 3 ? 350 : 580;
+      const selfUsed = Math.min(usage, Math.round(solarGen * (selfPct / 100)));
+      const exported = Math.max(0, solarGen - selfUsed);
+      const actualSelfPct = Math.round((selfUsed / solarGen) * 100);
+      const actualExpPct = 100 - actualSelfPct;
+
+      document.getElementById('sv-gen').textContent = fmt(solarGen);
+      const barSelf = document.getElementById('sv-bar-self');
+      const barExp = document.getElementById('sv-bar-exp');
+      barSelf.style.width = `${actualSelfPct}%`;
+      barExp.style.width = `${actualExpPct}%`;
+      barSelf.textContent = `ใช้เอง ${fmt(selfUsed)} หน่วย`;
+      barExp.textContent = actualExpPct >= 18 ? `ขายคืน ${fmt(exported)} หน่วย` : `${fmt(exported)}`;
+
+      const exportIncome = exported * EXPORT_RATE;
+      document.getElementById('sv-exp-thb').textContent = `฿${fmt(exportIncome)}/ด.`;
+      document.getElementById('sv-exp-yr').textContent = `฿${fmt(exportIncome * 12)}/ปี`;
+
+      // Baseline (No Solar, Normal meter)
+      const baseBill = calcNormalBill(usage);
+
+      // Scenario 2: Solar + Normal meter
+      const gridNormUnits = Math.max(0, usage - selfUsed);
+      const gridNormBill = calcNormalBill(gridNormUnits);
+      const selfSaveNorm = baseBill - gridNormBill;
+      const normNet = gridNormBill - exportIncome;
+      const normTotalBenefit = selfSaveNorm + exportIncome;
+
+      // Scenario 3: Solar + TOU meter
+      // Realistic share: 5/7 days (71.4%) are weekdays minus ~6% morning 07:00-09:00 Off-Peak sun ≈ 65% offsets On-Peak, 35% offsets Sat-Sun/early morning Off-Peak
+      const baseOn = usage * (onPeakPct / 100);
+      const baseOff = usage - baseOn;
+      const touOffsetOn = Math.min(baseOn, selfUsed * 0.65);
+      const touOffsetOff = Math.min(baseOff, Math.max(0, selfUsed - touOffsetOn));
+      const gridTouOn = Math.max(0, baseOn - touOffsetOn);
+      const gridTouOff = Math.max(0, baseOff - touOffsetOff);
+      const gridTouBill = calcTouBill(gridTouOn, gridTouOff);
+      const touBillNoSolar = calcTouBill(baseOn, baseOff);
+      const selfSaveTou = touBillNoSolar - gridTouBill;
+      const touNet = gridTouBill - exportIncome;
+      const touTotalBenefit = baseBill - touNet;
+
+      document.getElementById('sc-base-net').textContent = `฿${fmt(baseBill)}`;
+      document.getElementById('sc-base-yr').textContent = `รวมทั้งปี ≈ ฿${fmt(baseBill * 12)}`;
+
+      document.getElementById('sc-norm-net').textContent = `฿${fmt(normNet)}`;
+      document.getElementById('sc-norm-save').textContent = `ประหยัด+ขายคืน ฿${fmt(normTotalBenefit)}/ด.`;
+      document.getElementById('sc-norm-yr').textContent = `คุ้มลงตัวปีละ ≈ ฿${fmt(normTotalBenefit * 12)}`;
+
+      document.getElementById('sc-tou-net').textContent = `฿${fmt(touNet)}`;
+      document.getElementById('sc-tou-save').textContent = `ประหยัด+ขายคืน ฿${fmt(touTotalBenefit)}/ด.`;
+      document.getElementById('sc-tou-yr').textContent = `คุ้มลงตัวปีละ ≈ ฿${fmt(touTotalBenefit * 12)}`;
+
+      const diffTouVsNorm = normNet - touNet;
+      const badge = document.getElementById('tou-badge');
+      if (diffTouVsNorm > 30) {
+        badge.textContent = `ประหยัดกว่า +฿${fmt(diffTouVsNorm)}/ด.`;
+        badge.style.background = 'var(--sage)';
+      } else if (diffTouVsNorm < -30) {
+        badge.textContent = `แพงกว่าปกติ ฿${fmt(Math.abs(diffTouVsNorm))}/ด.`;
+        badge.style.background = 'var(--ochre)';
+      } else {
+        badge.textContent = 'สูสีมิเตอร์ปกติ';
+        badge.style.background = 'var(--ink)';
+      }
+
+      document.getElementById('savings-tbody').innerHTML = `
+        <tr>
+          <td class="py-2.5 px-5 font-medium">หน่วยซื้อจาก กฟภ.</td>
+          <td class="py-2.5 px-4 text-right">${fmt(usage)} หน่วย</td>
+          <td class="py-2.5 px-4 text-right">${fmt(gridNormUnits)} หน่วย</td>
+          <td class="py-2.5 px-5 text-right">${fmt(gridTouOn + gridTouOff)} <span class="text-xs text-[var(--muted)]">(${fmt(gridTouOn)} / ${fmt(gridTouOff)})</span></td>
+        </tr>
+        <tr>
+          <td class="py-2.5 px-5 font-medium">บิล กฟภ. ก่อนหักเงินขายไฟ</td>
+          <td class="py-2.5 px-4 text-right">฿${fmt(baseBill)}</td>
+          <td class="py-2.5 px-4 text-right">฿${fmt(gridNormBill)}</td>
+          <td class="py-2.5 px-5 text-right">฿${fmt(gridTouBill)}</td>
+        </tr>
+        <tr>
+          <td class="py-2.5 px-5 font-medium">ประหยัดจากไฟโซลาร์ที่ใช้เอง</td>
+          <td class="py-2.5 px-4 text-right text-[var(--muted)]">—</td>
+          <td class="py-2.5 px-4 text-right text-[var(--sage)]">−฿${fmt(selfSaveNorm)}</td>
+          <td class="py-2.5 px-5 text-right text-[var(--sage)]">−฿${fmt(selfSaveTou)}</td>
+        </tr>
+        <tr>
+          <td class="py-2.5 px-5 font-medium">รายได้ขายไฟคืน (${fmt(exported)} หน่วย × 2.20 บ.)</td>
+          <td class="py-2.5 px-4 text-right text-[var(--muted)]">—</td>
+          <td class="py-2.5 px-4 text-right text-[var(--accent)]">−฿${fmt(exportIncome)}</td>
+          <td class="py-2.5 px-5 text-right text-[var(--accent)]">−฿${fmt(exportIncome)}</td>
+        </tr>
+        <tr class="bg-[var(--bg)] font-bold">
+          <td class="py-3 px-5">จ่ายจริงสุทธิ / เดือน</td>
+          <td class="py-3 px-4 text-right">฿${fmt(baseBill)}</td>
+          <td class="py-3 px-4 text-right">฿${fmt(normNet)}</td>
+          <td class="py-3 px-5 text-right text-[var(--sage)]">฿${fmt(touNet)}</td>
+        </tr>
+      `;
+
+      const verdictEl = document.getElementById('tou-verdict');
+      if (diffTouVsNorm > 30) {
+        verdictEl.innerHTML = `<strong class="text-[var(--sage)]">สรุป TOU:</strong> คุ้มกว่ามิเตอร์ปกติประมาณ <strong>฿${fmt(diffTouVsNorm)}/เดือน (฿${fmt(diffTouVsNorm * 12)}/ปี)</strong> เพราะโซลาร์กลางวันช่วยตัดหน่วย On-Peak แพง (5.7982 บ.) ออกไปเยอะ เหลือไฟที่ต้องซื้อส่วนใหญ่เป็นช่วง Off-Peak ถูก (2.6369 บ.) — โดยเฉพาะถ้ามี EV ชาร์จกลางคืนจะยิ่งคุ้มมากครับ`;
+      } else {
+        verdictEl.innerHTML = `<strong class="text-[var(--ochre)]">สรุป TOU:</strong> ที่พฤติกรรมนี้ TOU ใกล้เคียงหรือแพงกว่ามิเตอร์ปกติเล็กน้อย (ต่างกัน <strong>฿${fmt(Math.abs(diffTouVsNorm))}/เดือน</strong>) — หากยังไม่มี EV สามารถใช้มิเตอร์ปกติคู่ Smart Meter ฟรีไปก่อน แล้วค่อยเปลี่ยนเป็น TOU ตอนซื้อรถไฟฟ้าได้ครับ`;
+      }
+
+      const bestMonthlyBenefit = Math.max(normTotalBenefit, touTotalBenefit);
+      const monthsZodiac = 5250 / Math.max(100, bestMonthlyBenefit);
+      document.getElementById('pb-zodiac').textContent = `~${monthsZodiac.toFixed(1)} เดือน`;
+
+      const pbTouEl = document.getElementById('pb-tou');
+      if (pbTouEl) {
+        if (diffTouVsNorm > 10) {
+          const touYears = (TOU_METER_FEE / diffTouVsNorm) / 12;
+          pbTouEl.textContent = `~${touYears.toFixed(1)} ปี`;
+          pbTouEl.style.color = touYears <= 2 ? 'var(--sage)' : 'var(--accent)';
+        } else {
+          pbTouEl.textContent = 'ยังไม่คุ้ม (รอมี EV)';
+          pbTouEl.style.color = 'var(--brick)';
+        }
+      }
+    }
+
+    renderDossier('3kw');
+    updateSavings();
+    renderChart('3kw');
+  </script>
+</body>
+</html>
