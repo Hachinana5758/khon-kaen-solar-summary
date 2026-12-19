@@ -1,0 +1,24 @@
+{
+  "name": "สรุปแผนโซลาร์เซลล์ 3 kW · บ้านขอนแก่น",
+  "short_name": "โซลาร์ 3kW",
+  "description": "สรุปเปรียบเทียบผู้รับเหมาโซลาร์เซลล์ 3 kW, คำนวณขายไฟคืน 2.20 บ./หน่วย และ TOU เรท กฟภ. จริง 2569",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EEE6",
+  "theme_color": "#F3EEE6",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
