@@ -99,6 +99,12 @@
     svg text {
       font-family: "IBM Plex Sans Thai", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
+    @media print {
+      .no-print, header.sticky { display: none !important; }
+      body.warm-beige { background: #ffffff !important; font-size: 12px !important; }
+      .card { break-inside: avoid; border-color: #d6d0c4 !important; box-shadow: none !important; }
+      a { text-decoration: none !important; color: inherit !important; }
+    }
   </style>
 </head>
 <body class="warm-beige m-0 p-0 min-h-screen">
@@ -120,6 +126,9 @@
       <a href="#roadmap" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ไทม์ไลน์</a>
       <a href="#inspect" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ตรวจรับงาน</a>
     </nav>
+    <button onclick="window.print()" class="no-print hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--line)] bg-[var(--card)] hover:border-[var(--ink)] text-xs font-medium text-[var(--ink)] shrink-0 cursor-pointer transition-colors">
+      พิมพ์ / PDF
+    </button>
   </header>
 
   <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-9 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-10">
@@ -538,7 +547,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 border-t border-[var(--line)] text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2 border-t border-[var(--line)] text-xs">
           <label class="space-y-1.5">
             <div class="flex justify-between">
               <span class="text-[var(--muted)] font-medium">ใช้ไฟรวม/เดือน</span>
@@ -559,6 +568,13 @@
               <span class="font-bold num text-[var(--accent)]" id="lbl-onpeak">44%</span>
             </div>
             <input id="sl-onpeak" type="range" min="20" max="75" step="2" value="44" oninput="updateSavings()" class="w-full accent-[#A05B3E]" />
+          </label>
+          <label class="space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)] font-medium">ค่า Ft (บาท/หน่วย)</span>
+              <span class="font-bold num text-[var(--ink)]" id="lbl-ft">0.1623</span>
+            </div>
+            <input id="sl-ft" type="range" min="0" max="1.0" step="0.01" value="0.1623" oninput="updateSavings()" class="w-full accent-[#7D6E5D]" />
           </label>
         </div>
 
@@ -612,7 +628,7 @@
       <!-- Detailed Breakdown Table -->
       <div class="card overflow-hidden">
         <div class="px-5 py-3.5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-bold">ตารางแจกแจงค่าไฟละเอียด (เรท กฟภ. ก.ย. 2569 · Ft ม.ค.–เม.ย. 2570 = 0.1623 บ. + VAT 7%)</h3>
+          <h3 class="text-sm sm:text-base font-bold">ตารางแจกแจงค่าไฟละเอียด (เรท กฟภ. ก.ย. 2569 · Ft = <span id="ft-header-lbl">0.1623</span> บ. + VAT 7%)</h3>
           <span class="text-xs text-[var(--muted)]">เลื่อนขวาบนมือถือ →</span>
         </div>
         <div class="overflow-x-auto">
@@ -826,7 +842,10 @@
             <p class="text-xs text-[var(--muted)] leading-relaxed">รอ PN โทรยืนยัน 3 ข้อ ถ้าไม่ผ่าน อยู่กับ Zodiac ต่อ</p>
           </div>
           <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1.5">
-            <div class="text-xs font-bold text-[var(--accent)]">23 ธ.ค. 69</div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-[var(--accent)]">23 ธ.ค. 69</div>
+              <span id="cd-dec23" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--tint)] text-[var(--accent)] num"></span>
+            </div>
             <div class="text-sm font-bold">สัญญา กฟภ. ใหม่</div>
             <p class="text-xs text-[var(--muted)] leading-relaxed">ตรวจสอบเงื่อนไข 3-3-3 และค่าใช้จ่ายจริงก่อนลงนาม</p>
           </div>
@@ -836,7 +855,10 @@
             <p class="text-xs text-[var(--muted)] leading-relaxed">ช่างเข้าติดแผง 5 แผง ยื่นแบบและรอ กฟภ. ตรวจรับ</p>
           </div>
           <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1.5">
-            <div class="text-xs font-bold text-[var(--brick)]">31 มี.ค. 70</div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-[var(--brick)]">31 มี.ค. 70</div>
+              <span id="cd-mar31" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F7EDEB] text-[var(--brick)] num"></span>
+            </div>
             <div class="text-sm font-bold">ปิดลงทะเบียน</div>
             <p class="text-xs text-[var(--muted)] leading-relaxed">วันสุดท้ายยื่นรับสิทธิ์เงินอุดหนุนรัฐ 75,000 บาท</p>
           </div>
@@ -1302,7 +1324,7 @@
 
     // Electricity Bill, Feed-in Export (2.20 THB/unit) & TOU Calculator
     // Official PEA rates (Sep 2026 residential tariff + Jan-Apr 2027 Ft + Feb 23, 2026 TOU meter fee)
-    const FT_RATE = 0.1623;
+    let FT_RATE = 0.1623;
     const SERVICE_FEE = 24.62;
     const EXPORT_RATE = 2.20;
     const TOU_ON = 5.7982;
@@ -1359,10 +1381,17 @@
       const usage = parseFloat(document.getElementById('sl-usage').value) || 491;
       const selfPct = parseFloat(document.getElementById('sl-self').value) || 75;
       const onPeakPct = parseFloat(document.getElementById('sl-onpeak').value) || 44;
+      const ftEl = document.getElementById('sl-ft');
+      FT_RATE = ftEl ? (parseFloat(ftEl.value) || 0) : 0.1623;
 
       document.getElementById('lbl-usage').textContent = `${fmt(usage)} หน่วย`;
       document.getElementById('lbl-self').textContent = `${selfPct}%`;
       document.getElementById('lbl-onpeak').textContent = `${onPeakPct}%`;
+      const ftStr = FT_RATE.toFixed(4);
+      const lblFt = document.getElementById('lbl-ft');
+      const hdrFt = document.getElementById('ft-header-lbl');
+      if (lblFt) lblFt.textContent = ftStr;
+      if (hdrFt) hdrFt.textContent = ftStr;
 
       const solarGen = solarKw === 3 ? 350 : 580;
       const selfUsed = Math.min(usage, Math.round(solarGen * (selfPct / 100)));
@@ -1465,9 +1494,9 @@
 
       const verdictEl = document.getElementById('tou-verdict');
       if (diffTouVsNorm > 30) {
-        verdictEl.innerHTML = `<strong class="text-[var(--sage)]">สรุป TOU:</strong> คุ้มกว่ามิเตอร์ปกติประมาณ <strong>฿${fmt(diffTouVsNorm)}/เดือน (฿${fmt(diffTouVsNorm * 12)}/ปี)</strong> เพราะโซลาร์กลางวันช่วยตัดหน่วย On-Peak แพง (5.7982 บ.) ออกไปเยอะ เหลือไฟที่ต้องซื้อส่วนใหญ่เป็นช่วง Off-Peak ถูก (2.6369 บ.) — โดยเฉพาะถ้ามี EV ชาร์จกลางคืนจะยิ่งคุ้มมากครับ`;
+        verdictEl.innerHTML = `<strong class="text-[var(--sage)]">สรุป TOU:</strong> คุ้มกว่ามิเตอร์ปกติประมาณ <strong>฿${fmt(diffTouVsNorm)}/เดือน (฿${fmt(diffTouVsNorm * 12)}/ปี)</strong> เพราะโซลาร์กลางวันช่วยตัดหน่วย On-Peak แพง (5.7982 บ.) ออกไปเยอะ เหลือไฟที่ต้องซื้อส่วนใหญ่เป็นช่วง Off-Peak ถูก (2.6369 บ.) — โดยเฉพาะถ้ามี EV ชาร์จกลางคืนจะยิ่งคุ้มมากค่ะ`;
       } else {
-        verdictEl.innerHTML = `<strong class="text-[var(--ochre)]">สรุป TOU:</strong> ที่พฤติกรรมนี้ TOU ใกล้เคียงหรือแพงกว่ามิเตอร์ปกติเล็กน้อย (ต่างกัน <strong>฿${fmt(Math.abs(diffTouVsNorm))}/เดือน</strong>) — หากยังไม่มี EV สามารถใช้มิเตอร์ปกติคู่ Smart Meter ฟรีไปก่อน แล้วค่อยเปลี่ยนเป็น TOU ตอนซื้อรถไฟฟ้าได้ครับ`;
+        verdictEl.innerHTML = `<strong class="text-[var(--ochre)]">สรุป TOU:</strong> ที่พฤติกรรมนี้ TOU ใกล้เคียงหรือแพงกว่ามิเตอร์ปกติเล็กน้อย (ต่างกัน <strong>฿${fmt(Math.abs(diffTouVsNorm))}/เดือน</strong>) — หากยังไม่มี EV สามารถใช้มิเตอร์ปกติคู่ Smart Meter ฟรีไปก่อน แล้วค่อยเปลี่ยนเป็น TOU ตอนซื้อรถไฟฟ้าได้ค่ะ`;
       }
 
       const bestMonthlyBenefit = Math.max(normTotalBenefit, touTotalBenefit);
@@ -1487,7 +1516,7 @@
       }
       // Persist calculator sliders
       try {
-        localStorage.setItem('solar_calc', JSON.stringify({ solarKw, usage, selfPct, onPeakPct }));
+        localStorage.setItem('solar_calc', JSON.stringify({ solarKw, usage, selfPct, onPeakPct, ftRate: FT_RATE }));
       } catch (e) {}
     }
 
@@ -1607,8 +1636,32 @@
         if (savedCalc.usage) document.getElementById('sl-usage').value = savedCalc.usage;
         if (savedCalc.selfPct) document.getElementById('sl-self').value = savedCalc.selfPct;
         if (savedCalc.onPeakPct) document.getElementById('sl-onpeak').value = savedCalc.onPeakPct;
+        if (typeof savedCalc.ftRate === 'number' && document.getElementById('sl-ft')) {
+          document.getElementById('sl-ft').value = savedCalc.ftRate;
+        }
       }
     } catch (e) {}
+
+    // Live Countdown Badges in Timeline
+    function updateCountdowns() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const setBadge = (id, targetIso) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const target = new Date(targetIso + 'T00:00:00+07:00');
+        const diffDays = Math.ceil((target - today) / 86400000);
+        if (diffDays > 0) {
+          el.textContent = `อีก ${diffDays} วัน`;
+        } else if (diffDays === 0) {
+          el.textContent = 'วันนี้!';
+        } else {
+          el.textContent = 'ผ่านแล้ว';
+        }
+      };
+      setBadge('cd-dec23', '2026-12-23');
+      setBadge('cd-mar31', '2027-03-31');
+    }
 
     // Register Offline Service Worker
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -1621,6 +1674,7 @@
     updateSavings();
     renderChart('3kw');
     renderInspect();
+    updateCountdowns();
   </script>
 </body>
 </html>
