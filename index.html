@@ -12,6 +12,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="โซลาร์ 3kW" />
+  <meta name="description" content="สรุปเปรียบเทียบผู้รับเหมาโซลาร์เซลล์ 3 kW โครงการ กฟภ. 75,000 บาท สเปคโลโก้ครบทุกเจ้า คำนวณขายไฟคืน 2.20 บ./หน่วย และ TOU เรท กฟภ. จริง 2569" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="สรุปแผนโซลาร์เซลล์ 3 kW · บ้านขอนแก่น" />
+  <meta property="og:description" content="เทียบ Zodiac vs PN Thailand สเปคทุกเจ้า โลโก้ครบ คำนวณขายไฟคืน 2.20 บ./หน่วย & TOU เรท กฟภ. จริง 2569" />
+  <meta property="og:url" content="https://hachinana5758.github.io/khon-kaen-solar-summary/" />
+  <meta property="og:image" content="https://hachinana5758.github.io/khon-kaen-solar-summary/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -126,8 +133,9 @@
       <a href="#roadmap" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ไทม์ไลน์</a>
       <a href="#inspect" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ตรวจรับงาน</a>
     </nav>
-    <button onclick="window.print()" class="no-print hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--line)] bg-[var(--card)] hover:border-[var(--ink)] text-xs font-medium text-[var(--ink)] shrink-0 cursor-pointer transition-colors">
-      พิมพ์ / PDF
+    <button onclick="window.print()" class="no-print inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border border-[var(--line)] bg-[var(--card)] hover:border-[var(--ink)] text-xs font-medium text-[var(--ink)] shrink-0 cursor-pointer transition-colors" aria-label="พิมพ์หรือบันทึกเป็น PDF">
+      <span class="sm:hidden">PDF</span>
+      <span class="hidden sm:inline">พิมพ์ / PDF</span>
     </button>
   </header>
 
@@ -891,6 +899,26 @@
         <div id="inspect-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3"></div>
       </div>
     </section>
+
+    <!-- SECTION 11: PRIVATE LOCAL NOTES -->
+    <section id="notes" class="no-print space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="kicker">11 · สมุดโน้ตส่วนตัว</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">จดบันทึกตอนคุยกับผู้รับเหมา</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="notes-status" class="text-xs text-[var(--muted)]">บันทึกเฉพาะในเครื่องนี้</span>
+          <button onclick="clearNotes()" class="seg-btn border border-[var(--line)] bg-[var(--card)]">ล้างโน้ต</button>
+        </div>
+      </div>
+
+      <div class="card p-5 sm:p-6">
+        <textarea id="local-notes" rows="4" oninput="saveNotes()" placeholder="เช่น ชื่อเซลล์ PN / เบอร์โทร / รุ่น Deye G05 ที่ยืนยัน / วันนัดสำรวจหน้างาน / ราคาสุดท้ายที่ตกลง..." class="w-full bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 text-xs sm:text-sm leading-relaxed text-[var(--ink)] placeholder:text-[var(--muted)]/70 focus:outline-none focus:border-[var(--ink)] resize-y"></textarea>
+      </div>
+    </section>
+
+    <button id="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="กลับขึ้นด้านบน" class="no-print fixed right-4 bottom-5 z-30 w-10 h-10 rounded-full bg-[var(--ink)] text-[var(--card)] shadow-lg flex items-center justify-center text-base font-bold opacity-0 pointer-events-none transition-all duration-200 cursor-pointer hover:bg-[var(--accent)]">↑</button>
 
     <footer class="pt-5 border-t border-[var(--line)] flex flex-col sm:flex-row justify-between gap-2 text-xs text-[var(--muted)]">
       <span>สรุปจากแชท Gemini “การติดตามประกาศราคาการไฟฟ้า MONO”</span>
@@ -1661,6 +1689,48 @@
       };
       setBadge('cd-dec23', '2026-12-23');
       setBadge('cd-mar31', '2027-03-31');
+    }
+
+    // Private Local Notes (saved only in browser localStorage)
+    let notesTimer = null;
+    function saveNotes() {
+      const el = document.getElementById('local-notes');
+      const st = document.getElementById('notes-status');
+      if (!el) return;
+      try { localStorage.setItem('solar_notes', el.value); } catch (e) {}
+      if (st) {
+        st.textContent = 'บันทึกแล้ว ✓';
+        st.style.color = 'var(--sage)';
+        clearTimeout(notesTimer);
+        notesTimer = setTimeout(() => {
+          st.textContent = 'บันทึกเฉพาะในเครื่องนี้';
+          st.style.color = '';
+        }, 1600);
+      }
+    }
+    function clearNotes() {
+      const el = document.getElementById('local-notes');
+      if (!el) return;
+      el.value = '';
+      try { localStorage.removeItem('solar_notes'); } catch (e) {}
+      const st = document.getElementById('notes-status');
+      if (st) { st.textContent = 'ล้างโน้ตแล้ว'; st.style.color = ''; }
+    }
+    try {
+      const savedNotes = localStorage.getItem('solar_notes');
+      if (savedNotes && document.getElementById('local-notes')) {
+        document.getElementById('local-notes').value = savedNotes;
+      }
+    } catch (e) {}
+
+    // Floating Back-to-Top Button
+    const btt = document.getElementById('back-to-top');
+    if (btt) {
+      window.addEventListener('scroll', () => {
+        const show = window.scrollY > 420;
+        btt.style.opacity = show ? '1' : '0';
+        btt.style.pointerEvents = show ? 'auto' : 'none';
+      }, { passive: true });
     }
 
     // Register Offline Service Worker
