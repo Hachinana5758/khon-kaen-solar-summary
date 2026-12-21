@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-kk-v6';
+const CACHE_NAME = 'solar-kk-v7';
 const ASSETS = [
   './',
   './index.html',
