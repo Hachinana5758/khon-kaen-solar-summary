@@ -9,6 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#F3EEE6" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="โซลาร์ 3kW" />
@@ -26,6 +27,9 @@
   <style>
     html {
       scroll-behavior: smooth;
+    }
+    section[id] {
+      scroll-margin-top: 76px;
     }
     body.warm-beige {
       --bg: #F3EEE6;
@@ -49,7 +53,7 @@
     .display-title {
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.25;
+      line-height: 1.35;
     }
     .num {
       font-variant-numeric: tabular-nums;
@@ -107,6 +111,7 @@
       font-family: "IBM Plex Sans Thai", "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
     @media print {
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .no-print, header.sticky { display: none !important; }
       body.warm-beige { background: #ffffff !important; font-size: 12px !important; }
       .card { break-inside: avoid; border-color: #d6d0c4 !important; box-shadow: none !important; }
@@ -139,14 +144,14 @@
     </button>
   </header>
 
-  <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-9 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-10">
+  <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-9 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-10 print:space-y-5 print:p-0">
 
     <!-- HERO SECTION -->
     <section class="card p-6 sm:p-9">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--tint)] text-xs font-medium text-[var(--muted)]">
-            สรุปจากแชท Gemini 145 รอบ · อัปเดต 19 ธ.ค. 2026
+            สรุปจากแชท Gemini 145 รอบ · อัปเดต 21 ธ.ค. 2569
           </div>
 
           <h1 class="display-title text-3xl sm:text-[42px] text-[var(--ink)]">
@@ -159,17 +164,17 @@
             <strong class="text-[var(--sage)] font-semibold">PN Thailand (0 บ.)</strong>
           </p>
 
-          <div class="grid grid-cols-3 gap-4 pt-2 max-w-md">
-            <div class="bg-[var(--bg)] rounded-xl p-3.5">
-              <div class="num text-xl sm:text-2xl font-bold text-[var(--ink)]">491</div>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-md">
+            <div class="bg-[var(--bg)] rounded-xl p-2.5 sm:p-3.5">
+              <div class="num text-lg sm:text-2xl font-bold text-[var(--ink)]">491</div>
               <div class="text-xs text-[var(--muted)] mt-0.5">หน่วยเฉลี่ย/ด.</div>
             </div>
-            <div class="bg-[var(--bg)] rounded-xl p-3.5">
-              <div class="num text-xl sm:text-2xl font-bold text-[var(--sage)]">฿75k</div>
+            <div class="bg-[var(--bg)] rounded-xl p-2.5 sm:p-3.5">
+              <div class="num text-lg sm:text-2xl font-bold text-[var(--sage)]">฿75k</div>
               <div class="text-xs text-[var(--muted)] mt-0.5">อุดหนุนรัฐใหม่</div>
             </div>
-            <div class="bg-[var(--bg)] rounded-xl p-3.5">
-              <div class="num text-xl sm:text-2xl font-bold text-[var(--accent)]">31 มี.ค.</div>
+            <div class="bg-[var(--bg)] rounded-xl p-2.5 sm:p-3.5">
+              <div class="num text-lg sm:text-2xl font-bold text-[var(--accent)]">31 มี.ค.</div>
               <div class="text-xs text-[var(--muted)] mt-0.5">ปิดรับปี 2570</div>
             </div>
           </div>
@@ -238,26 +243,26 @@
 
       <!-- Scoreboard -->
       <div class="card overflow-hidden grid grid-cols-11">
-        <div class="col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-3">
+        <div class="col-span-5 p-3.5 sm:p-6 flex flex-col justify-between gap-3">
           <div>
             <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--ink)] text-[var(--card)]">ล็อกใน กฟภ. แล้ว</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-2">Zodiac</h3>
-            <p class="text-xs text-[var(--muted)]">Huawei 3K-LB0 + LONGi Hi-MO X10</p>
+            <h3 class="text-lg sm:text-2xl font-bold mt-2">Zodiac</h3>
+            <p class="text-[11px] sm:text-xs text-[var(--muted)]">Huawei 3K-LB0 + LONGi Hi-MO X10</p>
           </div>
-          <div class="num text-3xl sm:text-4xl font-bold text-[var(--ink)]">฿5,250</div>
+          <div class="num text-2xl sm:text-4xl font-bold text-[var(--ink)]">฿5,250</div>
         </div>
 
         <div class="col-span-1 flex items-center justify-center bg-[var(--tint)] border-x border-[var(--line)]">
           <span class="text-xs sm:text-sm font-bold text-[var(--muted)]">VS</span>
         </div>
 
-        <div class="col-span-5 p-5 sm:p-6 text-right flex flex-col justify-between gap-3">
+        <div class="col-span-5 p-3.5 sm:p-6 text-right flex flex-col justify-between gap-3">
           <div>
             <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--sage)] text-[var(--card)]">รอคุย 3 เงื่อนไข</span>
-            <h3 class="text-xl sm:text-2xl font-bold mt-2">PN Thailand</h3>
-            <p class="text-xs text-[var(--muted)]">Deye 3kW + แผง RAPD (OEM)</p>
+            <h3 class="text-lg sm:text-2xl font-bold mt-2">PN Thailand</h3>
+            <p class="text-[11px] sm:text-xs text-[var(--muted)]">Deye 3kW + แผง RAPD (OEM)</p>
           </div>
-          <div class="num text-3xl sm:text-4xl font-bold text-[var(--sage)]">฿0<span class="text-sm font-medium">*</span></div>
+          <div class="num text-2xl sm:text-4xl font-bold text-[var(--sage)]">฿0<span class="text-sm font-medium">*</span></div>
         </div>
       </div>
 
@@ -271,11 +276,11 @@
             <span class="text-[var(--sage)]">PN Thailand →</span>
           </div>
 
-          <div class="space-y-4 text-xs sm:text-[13px]">
+          <div class="space-y-4 text-[11px] sm:text-[13px]">
             <div class="space-y-1.5">
               <div class="flex justify-between items-center gap-2">
                 <span class="text-[var(--muted)] num">5,250 บ.</span>
-                <span class="font-semibold text-[var(--ink)]">ราคาจ่ายสุทธิ</span>
+                <span class="font-semibold text-[var(--ink)] text-center">ราคาจ่ายสุทธิ</span>
                 <span class="font-semibold text-[var(--sage)]">0 บ. ชนะ ✓</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 h-2.5">
@@ -287,7 +292,7 @@
             <div class="space-y-1.5">
               <div class="flex justify-between items-center gap-2">
                 <span class="font-semibold text-[var(--ink)]">✓ แบรนด์โลกชนะ</span>
-                <span class="font-semibold text-[var(--ink)]">เกรดฮาร์ดแวร์</span>
+                <span class="font-semibold text-[var(--ink)] text-center">เกรดฮาร์ดแวร์</span>
                 <span class="text-[var(--muted)]">OEM คุ้มค่า</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 h-2.5">
@@ -299,7 +304,7 @@
             <div class="space-y-1.5">
               <div class="flex justify-between items-center gap-2">
                 <span class="text-[var(--muted)]">ทุน 1 ลบ.</span>
-                <span class="font-semibold text-[var(--ink)]">ขนาดบริษัท</span>
+                <span class="font-semibold text-[var(--ink)] text-center">ขนาดบริษัท</span>
                 <span class="font-semibold text-[var(--sage)]">ทุน 44 ลบ. ชนะ ✓</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 h-2.5">
@@ -311,7 +316,7 @@
             <div class="space-y-1.5">
               <div class="flex justify-between items-center gap-2">
                 <span class="text-[var(--muted)]">ไม่มี</span>
-                <span class="font-semibold text-[var(--ink)]">ความปลอดภัย RSD</span>
+                <span class="font-semibold text-[var(--ink)] text-center">ความปลอดภัย RSD</span>
                 <span class="font-semibold text-[var(--sage)]">แถมฟรี ชนะ ✓</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 h-2.5">
@@ -323,7 +328,7 @@
             <div class="space-y-1.5">
               <div class="flex justify-between items-center gap-2">
                 <span class="text-[var(--muted)]">ไม่สำรวจ</span>
-                <span class="font-semibold text-[var(--ink)]">สำรวจหน้างาน</span>
+                <span class="font-semibold text-[var(--ink)] text-center">สำรวจหน้างาน</span>
                 <span class="font-semibold text-[var(--sage)]">สำรวจฟรี ชนะ ✓</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 h-2.5">
@@ -335,7 +340,7 @@
             <div class="space-y-1.5">
               <div class="flex justify-between items-center gap-2">
                 <span class="font-semibold text-[var(--ink)]">✓ สาขาขอนแก่น</span>
-                <span class="font-semibold text-[var(--ink)]">ทีมในพื้นที่</span>
+                <span class="font-semibold text-[var(--ink)] text-center">ทีมในพื้นที่</span>
                 <span class="text-[var(--muted)]">รอเช็กอีสาน</span>
               </div>
               <div class="grid grid-cols-2 gap-1.5 h-2.5">
@@ -358,7 +363,7 @@
             <span class="text-[var(--muted)]">Radar Chart</span>
           </div>
 
-          <svg viewBox="0 0 300 260" class="w-full max-w-[285px] h-auto my-2" role="img" aria-label="กราฟเรดาร์เทียบจุดแข็ง 5 มิติ">
+          <svg viewBox="-22 0 344 260" class="w-full max-w-[300px] h-auto my-2" role="img" aria-label="กราฟเรดาร์เทียบจุดแข็ง 5 มิติ">
             <polygon points="150,48 233.7,108.8 201.7,207.2 98.3,207.2 66.3,108.8" fill="none" stroke="#DDD5C7" stroke-width="1.1" />
             <polygon points="150,77.3 205.8,117.9 184.5,183.5 115.5,183.5 94.2,117.9" fill="none" stroke="#DDD5C7" stroke-width="1" stroke-dasharray="3 3" />
             <polygon points="150,106.7 177.9,126.9 167.2,159.7 132.8,159.7 122.1,126.9" fill="none" stroke="#DDD5C7" stroke-width="0.9" stroke-dasharray="3 3" />
@@ -424,36 +429,36 @@
           <div class="kicker">02 · เช็กลิสต์ตัดสินใจ</div>
           <h2 class="display-title text-2xl sm:text-3xl mt-1">3 ข้อห้ามหลุด ก่อนย้ายไป PN Thailand</h2>
         </div>
-        <span class="text-xs text-[var(--muted)]">กดที่การ์ดเพื่อสลับ รอ / ผ่าน / ไม่ผ่าน</span>
+        <span class="no-print text-xs text-[var(--muted)]">กดที่การ์ดเพื่อสลับ รอ / ผ่าน / ไม่ผ่าน</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="gate-item p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
+        <button type="button" class="gate-item text-left w-full p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-[var(--muted)]">ข้อ 1</span>
             <span class="gate-status text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--tint)]">รอคำตอบ</span>
           </div>
           <div class="text-base font-bold">0 บาทจบจริงที่ขอนแก่น</div>
           <p class="text-xs text-[var(--muted)]">ไม่มีค่าเดินทาง หรือค่าเดินสายเพิ่ม</p>
-        </div>
+        </button>
 
-        <div class="gate-item p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
+        <button type="button" class="gate-item text-left w-full p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-[var(--muted)]">ข้อ 2</span>
             <span class="gate-status text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--tint)]">รอคำตอบ</span>
           </div>
           <div class="text-base font-bold">ได้ Deye รุ่น G05 (20A)</div>
           <p class="text-xs text-[var(--muted)]">ไม่ใช่รุ่นเก่า 13A + รับได้แผง RAPD</p>
-        </div>
+        </button>
 
-        <div class="gate-item p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
+        <button type="button" class="gate-item text-left w-full p-5 space-y-2" data-state="0" onclick="cycleGate(this)">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-[var(--muted)]">ข้อ 3</span>
             <span class="gate-status text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--tint)]">รอคำตอบ</span>
           </div>
           <div class="text-base font-bold">มีทีมดูแลโซนอีสานจริง</div>
           <p class="text-xs text-[var(--muted)]">เคลมไวใน 3 ปี ไม่ต้องรอช่างมาไกล</p>
-        </div>
+        </button>
       </div>
 
       <div id="gate-verdict" class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
@@ -469,13 +474,13 @@
     <section id="policy" class="space-y-4">
       <div>
         <div class="kicker">03 · จุดเปลี่ยนใหญ่</div>
-        <h2 class="display-title text-2xl sm:text-3xl mt-1">มติ ครม. 15 ธ.ค. 2026 ปรับอะไรบ้าง</h2>
+        <h2 class="display-title text-2xl sm:text-3xl mt-1">มติ ครม. 15 ธ.ค. 2569 ปรับอะไรบ้าง</h2>
       </div>
 
       <div class="card p-6 sm:p-7 space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-11 gap-4 items-center text-center">
           <div class="sm:col-span-5 bg-[var(--bg)] rounded-2xl p-5 border border-[var(--line)]">
-            <div class="text-xs font-medium text-[var(--muted)]">กติกาเดิม (พ.ย. 2026)</div>
+            <div class="text-xs font-medium text-[var(--muted)]">กติกาเดิม (พ.ย. 2569)</div>
             <div class="num text-3xl font-bold mt-1 text-[var(--muted)] line-through">฿50,000</div>
             <div class="text-xs text-[var(--muted)] mt-1">ขั้นต่ำ 5 kW · ต้องสำรองจ่ายก่อน</div>
           </div>
@@ -487,7 +492,7 @@
           </div>
 
           <div class="sm:col-span-5 bg-[#F0F4EF] rounded-2xl p-5 border border-[var(--sage)]">
-            <div class="text-xs font-semibold text-[var(--sage)]">มติใหม่ (15 ธ.ค. 2026)</div>
+            <div class="text-xs font-semibold text-[var(--sage)]">มติใหม่ (15 ธ.ค. 2569)</div>
             <div class="num text-3xl font-bold mt-1 text-[var(--sage)]">฿75,000</div>
             <div class="text-xs text-[var(--ink)] mt-1">เริ่ม 3 kW · รัฐจ่ายผู้รับเหมาตรง</div>
           </div>
@@ -508,8 +513,14 @@
           </div>
           <div>
             <div class="font-bold">ถึง 31 มี.ค. 2570</div>
-            <div class="text-xs text-[var(--muted)] mt-0.5">โควตารวมสูงสุด 1 ล้านสิทธิ์</div>
+            <div class="text-xs text-[var(--muted)] mt-0.5">งบระยะแรก 50,000 ลบ. (~666,666 ราย) จากเป้า 1 ล้านสิทธิ์</div>
           </div>
+        </div>
+
+        <div class="pt-4 border-t border-[var(--line)] flex flex-wrap gap-x-5 gap-y-1.5 text-[11px] sm:text-xs text-[var(--muted)]">
+          <span>• Bank Guarantee ผู้รับเหมาลดจาก <strong class="text-[var(--ink)]">50,000 → 30,000 บ.</strong> (300 บ./ปี)</span>
+          <span>• ห้ามใช้ซ้ำกับลดหย่อนภาษีโซลาร์ <strong class="text-[var(--ink)]">200,000 บ.</strong> (พ.ร.ฎ. ฉบับที่ 805)</span>
+          <span>• ผู้ถือบัตรสวัสดิการฯ สมัครได้ (สละสิทธิช่วยค่าไฟ 315 บ./ด. นาน 20 ปี)</span>
         </div>
       </div>
     </section>
@@ -561,7 +572,7 @@
               <span class="text-[var(--muted)] font-medium">ใช้ไฟรวม/เดือน</span>
               <span class="font-bold num text-[var(--ink)]" id="lbl-usage">491 หน่วย</span>
             </div>
-            <input id="sl-usage" type="range" min="250" max="1000" step="10" value="491" oninput="updateSavings()" class="w-full accent-[#231F1A]" />
+            <input id="sl-usage" type="range" min="250" max="1000" step="1" value="491" oninput="updateSavings()" class="w-full accent-[#231F1A]" />
           </label>
           <label class="space-y-1.5">
             <div class="flex justify-between">
@@ -582,7 +593,7 @@
               <span class="text-[var(--muted)] font-medium">ค่า Ft (บาท/หน่วย)</span>
               <span class="font-bold num text-[var(--ink)]" id="lbl-ft">0.1623</span>
             </div>
-            <input id="sl-ft" type="range" min="0" max="1.0" step="0.01" value="0.1623" oninput="updateSavings()" class="w-full accent-[#7D6E5D]" />
+            <input id="sl-ft" type="range" min="0" max="1.0" step="0.0001" value="0.1623" oninput="updateSavings()" class="w-full accent-[#7D6E5D]" />
           </label>
         </div>
 
@@ -590,15 +601,15 @@
         <div class="bg-[var(--bg)] rounded-2xl p-4 border border-[var(--line)] space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-semibold text-[var(--ink)]">ไฟที่โซลาร์ผลิตได้เฉลี่ย <span id="sv-gen" class="num font-bold">350</span> หน่วย/เดือน</span>
-            <span class="text-[var(--muted)]">เรทรับซื้อ กฟภ. <strong class="text-[var(--ink)]">2.20 บ./หน่วย</strong> (สัญญา 10 ปี)</span>
+            <span class="text-[var(--muted)]">เรทรับซื้อ กฟภ. <strong class="text-[var(--ink)]">2.20 บ./หน่วย</strong> (สัญญา 20 ปี · มติ ครม. 15 ธ.ค. 69 · รอประกาศ กกพ. · สูงสุด 700 หน่วย/ด.)</span>
           </div>
           <div class="w-full h-7 rounded-xl flex overflow-hidden text-[11px] font-semibold num">
-            <div id="sv-bar-self" class="h-full bg-[var(--sage)] text-[var(--card)] flex items-center justify-center transition-all duration-200" style="width:75%">ใช้เอง 262 หน่วย</div>
-            <div id="sv-bar-exp" class="h-full bg-[var(--accent)] text-[var(--card)] flex items-center justify-center transition-all duration-200" style="width:25%">ขายคืน 88 หน่วย</div>
+            <div id="sv-bar-self" class="h-full bg-[var(--sage)] text-[var(--card)] flex items-center justify-center transition-all duration-200" style="width:75%">ใช้เอง 263 หน่วย</div>
+            <div id="sv-bar-exp" class="h-full bg-[var(--accent)] text-[var(--card)] flex items-center justify-center transition-all duration-200" style="width:25%">ขายคืน 87 หน่วย</div>
           </div>
           <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted)]">
             <span>กลางวันแอร์ 18,000 BTU (~0.65 kW) · กลางคืน 9,000 BTU (~0.32 kW)</span>
-            <span>ขายไฟคืนได้ <strong class="text-[var(--accent)] num" id="sv-exp-thb">฿194/ด.</strong> (<span id="sv-exp-yr" class="num">฿2,328/ปี</span>)</span>
+            <span>ขายไฟคืนได้ <strong class="text-[var(--accent)] num" id="sv-exp-thb">฿191/ด.</strong> (<span id="sv-exp-yr" class="num">฿2,297/ปี</span>)</span>
           </div>
         </div>
       </div>
@@ -609,27 +620,27 @@
           <div class="text-xs font-semibold text-[var(--muted)]">① ไม่ติดโซลาร์ (มิเตอร์ปกติ)</div>
           <div class="num text-3xl font-bold text-[var(--muted)]" id="sc-base-net">฿2,068</div>
           <div class="text-xs text-[var(--muted)]">เรทใหม่ ก.ย. 2569 (0–200 หน่วย = 3.00 บ.)</div>
-          <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--muted)] num" id="sc-base-yr">รวมทั้งปี ≈ ฿24,816</div>
+          <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--muted)] num" id="sc-base-yr">รวมทั้งปี ≈ ฿24,815</div>
         </div>
 
-        <div class="card p-5 space-y-2 border-[var(--sage)] bg-[#F0F4EF]">
+        <div id="card-norm" class="card p-5 space-y-2 border-[var(--sage)] bg-[#F0F4EF]">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-[var(--sage)]">② โซลาร์ + มิเตอร์ปกติ</span>
+            <span class="text-xs font-semibold text-[var(--sage)]" id="norm-title">② โซลาร์ + มิเตอร์ปกติ</span>
             <span id="norm-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--sage)] text-[var(--card)]">คุ้มสุดตอนนี้</span>
           </div>
-          <div class="num text-3xl font-bold text-[var(--sage)]" id="sc-norm-net">฿644</div>
-          <div class="text-xs text-[var(--ink)] font-medium num" id="sc-norm-save">ประหยัด + ขายคืนรวม ฿1,424/ด.</div>
-          <div class="pt-2 border-t border-[#CBD7C9] text-xs text-[var(--muted)] num" id="sc-norm-yr">คุ้มลงตัวปีละ ≈ ฿17,088</div>
+          <div class="num text-3xl font-bold text-[var(--sage)]" id="sc-norm-net">฿641</div>
+          <div class="text-xs text-[var(--ink)] font-medium num" id="sc-norm-save">ประหยัด+ขายคืน ฿1,427/ด.</div>
+          <div class="pt-2 border-t border-[#CBD7C9] text-xs text-[var(--muted)] num" id="sc-norm-yr">คุ้มลงตัวปีละ ≈ ฿17,121</div>
         </div>
 
-        <div class="card p-5 space-y-2 border-[var(--line)]">
+        <div id="card-tou" class="card p-5 space-y-2 border-[var(--line)]">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-[var(--ink)]">③ โซลาร์ + มิเตอร์ TOU</span>
-            <span id="tou-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ochre)] text-[var(--card)]">แพงกว่า ฿30/ด.</span>
+            <span class="text-xs font-semibold text-[var(--ink)]" id="tou-title">③ โซลาร์ + มิเตอร์ TOU</span>
+            <span id="tou-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ink)] text-[var(--card)]">สูสีมิเตอร์ปกติ</span>
           </div>
-          <div class="num text-3xl font-bold text-[var(--ink)]" id="sc-tou-net">฿673</div>
-          <div class="text-xs text-[var(--muted)] font-medium num" id="sc-tou-save">ประหยัด + ขายคืนรวม ฿1,395/ด.</div>
-          <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--muted)] num" id="sc-tou-yr">คุ้มลงตัวปีละ ≈ ฿16,740</div>
+          <div class="num text-3xl font-bold text-[var(--ink)]" id="sc-tou-net">฿670</div>
+          <div class="text-xs text-[var(--muted)] font-medium num" id="sc-tou-save">ประหยัด+ขายคืน ฿1,398/ด.</div>
+          <div class="pt-2 border-t border-[var(--line)] text-xs text-[var(--muted)] num" id="sc-tou-yr">คุ้มลงตัวปีละ ≈ ฿16,770</div>
         </div>
       </div>
 
@@ -637,7 +648,7 @@
       <div class="card overflow-hidden">
         <div class="px-5 py-3.5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm sm:text-base font-bold">ตารางแจกแจงค่าไฟละเอียด (เรท กฟภ. ก.ย. 2569 · Ft = <span id="ft-header-lbl">0.1623</span> บ. + VAT 7%)</h3>
-          <span class="text-xs text-[var(--muted)]">เลื่อนขวาบนมือถือ →</span>
+          <span class="no-print sm:hidden text-xs text-[var(--muted)]">เลื่อนขวาบนมือถือ →</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px]">
@@ -709,7 +720,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 card p-5">
-          <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="แผนผังหลังคาโซลาร์เซลล์และต้นมะม่วง">
+          <svg viewBox="0 0 450 220" class="w-full h-auto" role="img" aria-label="แผนผังหลังคาโซลาร์เซลล์และต้นมะม่วง">
             <g transform="translate(382,36)" fill="#6C6358" font-size="10">
               <circle cx="0" cy="0" r="14" fill="none" stroke="#DDD5C7" stroke-width="1.2" />
               <text x="-3.5" y="-18">N</text>
@@ -820,13 +831,13 @@
           <div class="flex items-start justify-between gap-3">
             <div>
               <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--ink)] text-[var(--card)]">Zodiac · P00366</span>
-              <h3 class="text-base font-bold mt-2">ติดตามสัญญา 23 ธ.ค. &amp; คิวติดตั้ง</h3>
+              <h3 class="text-base font-bold mt-2">ติดตามร่างสัญญา &amp; คิวติดตั้ง</h3>
             </div>
             <button onclick="copyScript('script-zodiac', this)" class="seg-btn border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] shrink-0">คัดลอก</button>
           </div>
           <pre id="script-zodiac" class="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-[var(--ink)] bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 m-0">สวัสดีค่ะ ขอบคุณที่ช่วยดำเนินการยื่นเรื่องในระบบ กฟภ. ให้นะคะ
 ขอสอบถามความคืบหน้าเพิ่มเติมค่ะ:
-1. หลัง กฟภ. อัปเดตสัญญาฉบับใหม่วันที่ 23 ธ.ค. นี้ ทางร้านพร้อมส่งสัญญาให้ตรวจเมื่อไหร่คะ
+1. ตอนนี้หน้าเว็บ กฟภ. อัปเดตเงื่อนไขเดือน ธ.ค. 2569 แล้ว ทางร้านพร้อมส่งร่างสัญญาฉบับล่าสุดให้ตรวจช่วงวันที่ 23 ธ.ค. นี้หรือยังคะ
 2. ยืนยันสเปก Huawei SUN2000-3K-LB0 + แผง LONGi Hi-MO X10 (5 แผง) จ่ายส่วนต่างสุทธิ 5,250 บาท รวม VAT และค่าดำเนินการครบแล้วใช่ไหมคะ
 3. มีคิวติดตั้งที่ ต.บ้านเป็ด อ.เมืองขอนแก่น ช่วงเดือนไหน และวันที่ติดเสร็จต้องชำระเงินขั้นตอนไหนบ้างคะ
 
@@ -845,35 +856,35 @@
       <div class="card p-5 sm:p-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="bg-[#F0F4EF] border border-[#CBD7C9] rounded-xl p-4 space-y-1.5">
-            <div class="text-xs font-bold text-[var(--sage)]">19 ธ.ค. 69 · วันนี้</div>
+            <div class="text-xs font-bold text-[var(--sage)]">21 ธ.ค. 2569</div>
             <div class="text-sm font-bold">เคาะผู้รับเหมา</div>
             <p class="text-xs text-[var(--muted)] leading-relaxed">รอ PN โทรยืนยัน 3 ข้อ ถ้าไม่ผ่าน อยู่กับ Zodiac ต่อ</p>
           </div>
           <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-[var(--accent)]">23 ธ.ค. 69</div>
+              <div class="text-xs font-bold text-[var(--accent)]">23 ธ.ค. 2569</div>
               <span id="cd-dec23" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--tint)] text-[var(--accent)] num"></span>
             </div>
-            <div class="text-sm font-bold">สัญญา กฟภ. ใหม่</div>
-            <p class="text-xs text-[var(--muted)] leading-relaxed">ตรวจสอบเงื่อนไข 3-3-3 และค่าใช้จ่ายจริงก่อนลงนาม</p>
+            <div class="text-sm font-bold">ตรวจร่างสัญญา กฟภ.</div>
+            <p class="text-xs text-[var(--muted)] leading-relaxed">ติดตามประกาศล่าสุดจาก peoplesolar.pea.co.th และเงื่อนไข 3-3-3 ก่อนลงนาม</p>
           </div>
           <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1.5">
-            <div class="text-xs font-bold text-[var(--ink)]">ม.ค. – ก.พ. 70</div>
+            <div class="text-xs font-bold text-[var(--ink)]">ม.ค. – ก.พ. 2570</div>
             <div class="text-sm font-bold">ติดตั้ง &amp; ยื่น PPIM</div>
             <p class="text-xs text-[var(--muted)] leading-relaxed">ช่างเข้าติดแผง 5 แผง ยื่นแบบและรอ กฟภ. ตรวจรับ</p>
           </div>
           <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-[var(--brick)]">31 มี.ค. 70</div>
+              <div class="text-xs font-bold text-[var(--brick)]">31 มี.ค. 2570</div>
               <span id="cd-mar31" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F7EDEB] text-[var(--brick)] num"></span>
             </div>
             <div class="text-sm font-bold">ปิดลงทะเบียน</div>
             <p class="text-xs text-[var(--muted)] leading-relaxed">วันสุดท้ายยื่นรับสิทธิ์เงินอุดหนุนรัฐ 75,000 บาท</p>
           </div>
           <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1.5">
-            <div class="text-xs font-bold text-[var(--sage)]">ส.ค. – ก.ย. 70</div>
+            <div class="text-xs font-bold text-[var(--sage)]">31 ส.ค. / 30 ก.ย. 2570</div>
             <div class="text-sm font-bold">Smart Meter &amp; ขายไฟ</div>
-            <p class="text-xs text-[var(--muted)] leading-relaxed">เดดไลน์ติดตั้งเสร็จ เปลี่ยนมิเตอร์ฟรี เริ่มขายคืน 2.20 บ.</p>
+            <p class="text-xs text-[var(--muted)] leading-relaxed">ยื่นขอเชื่อมต่อภายใน 31 ส.ค. · เชื่อมต่อสำเร็จ &amp; ยื่นใบกำกับภาษีภายใน 30 ก.ย. 2570</p>
           </div>
         </div>
       </div>
@@ -918,11 +929,11 @@
       </div>
     </section>
 
-    <button id="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="กลับขึ้นด้านบน" class="no-print fixed right-4 bottom-5 z-30 w-10 h-10 rounded-full bg-[var(--ink)] text-[var(--card)] shadow-lg flex items-center justify-center text-base font-bold opacity-0 pointer-events-none transition-all duration-200 cursor-pointer hover:bg-[var(--accent)]">↑</button>
+    <button id="back-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="กลับขึ้นด้านบน" class="no-print fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 w-10 h-10 rounded-full bg-[var(--ink)] text-[var(--card)] shadow-lg flex items-center justify-center text-base font-bold opacity-0 pointer-events-none transition-all duration-200 cursor-pointer hover:bg-[var(--accent)]">↑</button>
 
     <footer class="pt-5 border-t border-[var(--line)] flex flex-col sm:flex-row justify-between gap-2 text-xs text-[var(--muted)]">
       <span>สรุปจากแชท Gemini “การติดตามประกาศราคาการไฟฟ้า MONO”</span>
-      <span>รอตรวจสอบสัญญา กฟภ. ฉบับอัปเดต 23 ธ.ค. 2026</span>
+      <span>อัปเดตข้อมูลล่าสุด 21 ธ.ค. 2569 · นัดตรวจร่างสัญญา กฟภ. 23 ธ.ค. 2569</span>
     </footer>
   </div>
 
@@ -982,6 +993,8 @@
       { name: 'MONO 5.2 kWp (โปรใหม่ หัก 75k)', val: 76940, note: '฿76,940', color: '#A05B3E' },
       { name: 'MONO 5 kW (QT เดิม หัก 50k)', val: 79470, note: '฿79,470', color: '#7D6E5D' },
       { name: 'i-SOLAR 5 kW (ลดหย่อนภาษี)', val: 80668, note: '฿80,668', color: '#B58F6D' },
+      { name: 'I-Solar Plus 5.36 kWp (ลดหย่อนภาษี)', val: 82253, note: '฿82,253', color: '#6A5E50' },
+      { name: 'DdaySolar 5 kW (ลดหย่อนภาษี)', val: 90568, note: '฿90,568', color: '#8C5A3C' },
       { name: 'ANEETECH 5 kW (ลดหย่อนภาษี)', val: 96404, note: '฿96,404', color: '#9E4239' }
     ];
 
@@ -994,37 +1007,13 @@
         const pct = r.val === 0 ? 2 : Math.max(4, Math.round((r.val / maxVal) * 100));
         return `
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-center">
-            <div class="sm:col-span-5 text-xs sm:text-sm font-medium truncate">${r.name}</div>
+            <div class="sm:col-span-5 text-xs sm:text-sm font-medium truncate leading-normal">${r.name}</div>
             <div class="sm:col-span-5 h-3 bg-[var(--tint)] rounded-full overflow-hidden">
               <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${r.color};"></div>
             </div>
             <div class="sm:col-span-2 text-left sm:text-right text-xs num font-medium text-[var(--muted)]">${r.note}</div>
           </div>`;
       }).join('');
-    }
-
-    let curWh = 1024, curW = 130, curSt = 'DELTA 2', curLd = 'เน็ต+กล้อง+พัดลม';
-    function setStation(wh, name) {
-      curWh = wh; curSt = name;
-      [1024, 768].forEach(v => document.getElementById('st-' + v).classList.toggle('active', v === wh));
-      updateBat();
-    }
-    function setLoad(w, name) {
-      curW = w; curLd = name;
-      [130, 350, 1450].forEach(v => document.getElementById('ld-' + v).classList.toggle('active', v === w));
-      updateBat();
-    }
-    function updateBat() {
-      const usable = curWh * 0.85;
-      const hrs = usable / curW;
-      const fillPct = Math.min(100, Math.max(8, Math.round((hrs / 7) * 100)));
-      document.getElementById('bat-label').textContent = `${curSt} · ${curLd}`;
-      document.getElementById('bat-wh').textContent = usable.toFixed(1);
-      document.getElementById('bat-hours').textContent = `${hrs.toFixed(1)} ชม.`;
-      document.getElementById('bat-mins').textContent = `${Math.round(hrs * 60)} นาที`;
-      const fill = document.getElementById('bat-fill');
-      fill.style.width = `${fillPct}%`;
-      fill.style.background = hrs >= 2 ? 'var(--sage)' : hrs >= 0.8 ? 'var(--ochre)' : 'var(--brick)';
     }
 
     // Vendor SVG Logos (custom crisp vector monograms matching warm beige palette)
@@ -1039,8 +1028,7 @@
       isolar: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="i-SOLAR logo"><rect width="44" height="44" rx="12" fill="#5B6E68"/><rect x="11" y="15" width="22" height="14" rx="2" fill="none" stroke="#FCFAF6" stroke-width="1.8"/><line x1="18.3" y1="15" x2="18.3" y2="29" stroke="#FCFAF6" stroke-width="1.2"/><line x1="25.6" y1="15" x2="25.6" y2="29" stroke="#FCFAF6" stroke-width="1.2"/><line x1="11" y1="22" x2="33" y2="22" stroke="#FCFAF6" stroke-width="1.2"/></svg>`,
       isolarplus: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="I-Solar Plus logo"><rect width="44" height="44" rx="12" fill="#6A5E50"/><circle cx="22" cy="22" r="7" fill="#FCFAF6"/><g stroke="#FCFAF6" stroke-width="2" stroke-linecap="round"><line x1="22" y1="9" x2="22" y2="12"/><line x1="22" y1="32" x2="22" y2="35"/><line x1="9" y1="22" x2="12" y2="22"/><line x1="32" y1="22" x2="35" y2="22"/></g></svg>`,
       dday: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="DdaySolar logo"><rect width="44" height="44" rx="12" fill="#8C5A3C"/><text x="22" y="26.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FCFAF6">DD</text></svg>`,
-      aneetech: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="ANEETECH logo"><rect width="44" height="44" rx="12" fill="#3B4A42"/><text x="22" y="26.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FCFAF6">AT</text></svg>`,
-      isolarplus_x: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="i-SOLARPLUS logo"><rect width="44" height="44" rx="12" fill="#E9E2D6" stroke="#CFC5B4" stroke-width="1.5"/><text x="22" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#6C6358">iSP</text></svg>`
+      aneetech: `<svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" aria-label="ANEETECH logo"><rect width="44" height="44" rx="12" fill="#3B4A42"/><text x="22" y="26.5" text-anchor="middle" font-size="13" font-weight="700" fill="#FCFAF6">AT</text></svg>`
     };
 
     const vendors = [
@@ -1055,12 +1043,12 @@
         statusColor: '#FCFAF6',
         net: '฿5,250',
         priceNote: 'รวม VAT 80,250 − รัฐจ่ายตรง 75,000',
-        inverter: 'Huawei SUN2000-3K-LB0 (Hybrid, 2 MPPT, 16A, AI AFCI)',
-        panel: 'LONGi Hi-MO X10 · 630–650W × 5 (HPBC 2.0)',
-        warranty: 'Inverter 10 ปีศูนย์ไทย · ดูแล 3-3-3 (ติดตั้ง/ไฟไหม้/ล้าง)',
+        inverter: 'Huawei SUN2000-3K-LB0 (Hybrid, 2 MPPT, 16A, IP66, AI AFCI)',
+        panel: 'LONGi Hi-MO X10 · 630–650W × 5 (HPBC 2.0, Tier 1)',
+        warranty: 'Inverter 10 ปีศูนย์ไทย · แผง 15/30 ปี (รุ่นย่อย 25 ปี) · ดูแล 3-3-3',
         extras: 'Smart Dongle + Smart Power Sensor · แอป FusionSolar',
-        highlights: ['ฮาร์ดแวร์แบรนด์โลกท็อปสุดทั้งชุด', 'ทนเงาดีกว่า ~70% ลดจุดร้อน', 'มีสาขาและทีมช่างในขอนแก่น', 'ล็อกสิทธิ์ในระบบ กฟภ. เรียบร้อย'],
-        watchout: 'ไม่มี RSD · ไม่สำรวจหน้างานก่อนติด · ทุนบริษัท 1 ลบ.'
+        highlights: ['ฮาร์ดแวร์แบรนด์โลกท็อปสุดทั้งชุด', 'ราคาตลาดสูงกว่า Deye+OEM ราว 13–15k บ.', 'ทนเงาดีกว่า ~70% ลดจุดร้อน', 'ล็อกสิทธิ์ในระบบ กฟภ. เรียบร้อย (P00366)'],
+        watchout: 'ไม่มี RSD · ไม่สำรวจหน้างานก่อนติด · ทุนบริษัท 1 ลบ. (ตรวจสาขาขอนแก่นและใบรับประกัน)'
       },
       {
         group: '3kw',
@@ -1072,12 +1060,12 @@
         statusColor: '#FCFAF6',
         net: '฿0*',
         priceNote: 'รวม VAT 75,000 − รัฐจ่ายตรง 75,000',
-        inverter: 'Deye On-grid 3kW (เช็กรุ่น G05 1 MPPT / 20A)',
+        inverter: 'Deye On-grid 3kW (รุ่น G05: 1 MPPT, 20A, IP65)',
         panel: 'RAPD 600–610W × 5 (N-Type TOPCon Bifacial, OEM)',
-        warranty: 'Inverter 5–10 ปี (รอยืนยัน) · ดูแล 3-3-3',
+        warranty: 'Inverter มาตรฐาน 5 ปี (เช็กขยายประกันไทย) · แผง 12/30 ปี · ดูแล 3-3-3',
         extras: 'แถม RSD ฟรี · สำรวจหน้างานฟรี · แอป Deye Cloud',
         highlights: ['จ่ายสุทธิ 0 บาท (ดีที่สุดด้านราคา)', 'เครือบริษัทใหญ่ทุน 44 ล้านบาท', 'สำรวจหน้างานฟรีก่อนเจาะหลังคา', 'แถม Rapid Shutdown (RSD) ฟรี'],
-        watchout: 'แผงเป็นเฮาส์แบรนด์ (OEM) มอก.61730-2-2567 · รอเช็กค่าเดินทางขอนแก่น & ทีมอีสาน'
+        watchout: 'แผงเฮาส์แบรนด์ (OEM) ขอใบรับรอง มอก.61730-2-2567 & เช็กรหัส P00666 บนเว็บ กฟภ. · รอเช็กค่าเดินทาง & ทีมอีสาน'
       },
       {
         group: '3kw',
@@ -1412,6 +1400,12 @@
       const ftEl = document.getElementById('sl-ft');
       FT_RATE = ftEl ? (parseFloat(ftEl.value) || 0) : 0.1623;
 
+      const presets = { 491: [491, 75, 44], 622: [622, 75, 44], 750: [750, 75, 34] };
+      Object.entries(presets).forEach(([id, [u, s, o]]) => {
+        const el = document.getElementById('bp-' + id);
+        if (el) el.classList.toggle('active', usage === u && selfPct === s && onPeakPct === o);
+      });
+
       document.getElementById('lbl-usage').textContent = `${fmt(usage)} หน่วย`;
       document.getElementById('lbl-self').textContent = `${selfPct}%`;
       document.getElementById('lbl-onpeak').textContent = `${onPeakPct}%`;
@@ -1476,17 +1470,42 @@
 
       const diffTouVsNorm = normNet - touNet;
       const badge = document.getElementById('tou-badge');
+      const normBadge = document.getElementById('norm-badge');
+      const cardNorm = document.getElementById('card-norm');
+      const cardTou = document.getElementById('card-tou');
+      const normNetEl = document.getElementById('sc-norm-net');
+      const touNetEl = document.getElementById('sc-tou-net');
+      const normTitleEl = document.getElementById('norm-title');
+      const touTitleEl = document.getElementById('tou-title');
       if (diffTouVsNorm > 30) {
-        badge.textContent = `ประหยัดกว่า +฿${fmt(diffTouVsNorm)}/ด.`;
+        badge.textContent = `คุ้มสุด +฿${fmt(diffTouVsNorm)}/ด.`;
         badge.style.background = 'var(--sage)';
-      } else if (diffTouVsNorm < -30) {
-        badge.textContent = `แพงกว่าปกติ ฿${fmt(Math.abs(diffTouVsNorm))}/ด.`;
-        badge.style.background = 'var(--ochre)';
+        if (normBadge) { normBadge.textContent = 'มิเตอร์มาตรฐาน'; normBadge.style.background = 'var(--tint)'; normBadge.style.color = 'var(--ink)'; }
+        if (cardNorm) { cardNorm.style.borderColor = 'var(--line)'; cardNorm.style.background = 'var(--card)'; }
+        if (cardTou) { cardTou.style.borderColor = 'var(--sage)'; cardTou.style.background = '#F0F4EF'; }
+        if (normNetEl) normNetEl.style.color = 'var(--ink)';
+        if (touNetEl) touNetEl.style.color = 'var(--sage)';
+        if (normTitleEl) normTitleEl.style.color = 'var(--ink)';
+        if (touTitleEl) touTitleEl.style.color = 'var(--sage)';
       } else {
-        badge.textContent = 'สูสีมิเตอร์ปกติ';
-        badge.style.background = 'var(--ink)';
+        if (diffTouVsNorm < -30) {
+          badge.textContent = `แพงกว่าปกติ ฿${fmt(Math.abs(diffTouVsNorm))}/ด.`;
+          badge.style.background = 'var(--ochre)';
+        } else {
+          badge.textContent = 'สูสีมิเตอร์ปกติ';
+          badge.style.background = 'var(--ink)';
+        }
+        if (normBadge) { normBadge.textContent = 'คุ้มสุดตอนนี้'; normBadge.style.background = 'var(--sage)'; normBadge.style.color = 'var(--card)'; }
+        if (cardNorm) { cardNorm.style.borderColor = 'var(--sage)'; cardNorm.style.background = '#F0F4EF'; }
+        if (cardTou) { cardTou.style.borderColor = 'var(--line)'; cardTou.style.background = 'var(--card)'; }
+        if (normNetEl) normNetEl.style.color = 'var(--sage)';
+        if (touNetEl) touNetEl.style.color = 'var(--ink)';
+        if (normTitleEl) normTitleEl.style.color = 'var(--sage)';
+        if (touTitleEl) touTitleEl.style.color = 'var(--ink)';
       }
 
+      const normWinCls = normNet <= touNet ? 'text-[var(--sage)]' : '';
+      const touWinCls = touNet < normNet ? 'text-[var(--sage)]' : '';
       document.getElementById('savings-tbody').innerHTML = `
         <tr>
           <td class="py-2.5 px-5 font-medium">หน่วยซื้อจาก กฟภ.</td>
@@ -1515,8 +1534,8 @@
         <tr class="bg-[var(--bg)] font-bold">
           <td class="py-3 px-5">จ่ายจริงสุทธิ / เดือน</td>
           <td class="py-3 px-4 text-right">฿${fmt(baseBill)}</td>
-          <td class="py-3 px-4 text-right">฿${fmt(normNet)}</td>
-          <td class="py-3 px-5 text-right text-[var(--sage)]">฿${fmt(touNet)}</td>
+          <td class="py-3 px-4 text-right ${normWinCls}">฿${fmt(normNet)}</td>
+          <td class="py-3 px-5 text-right ${touWinCls}">฿${fmt(touNet)}</td>
         </tr>
       `;
 
@@ -1533,7 +1552,7 @@
 
       const pbTouEl = document.getElementById('pb-tou');
       if (pbTouEl) {
-        if (diffTouVsNorm > 10) {
+        if (diffTouVsNorm > 30) {
           const touYears = (TOU_METER_FEE / diffTouVsNorm) / 12;
           pbTouEl.textContent = `~${touYears.toFixed(1)} ปี`;
           pbTouEl.style.color = touYears <= 2 ? 'var(--sage)' : 'var(--accent)';
@@ -1552,11 +1571,11 @@
     function copyScript(id, btn) {
       const text = document.getElementById(id).textContent.trim();
       const orig = btn.textContent;
-      const done = () => {
-        btn.textContent = 'คัดลอกแล้ว ✓';
-        btn.style.background = 'var(--sage)';
+      const showFeedback = (ok) => {
+        btn.textContent = ok ? 'คัดลอกแล้ว ✓' : 'คัดลอกไม่สำเร็จ';
+        btn.style.background = ok ? 'var(--sage)' : 'var(--brick)';
         btn.style.color = 'var(--card)';
-        btn.style.borderColor = 'var(--sage)';
+        btn.style.borderColor = ok ? 'var(--sage)' : 'var(--brick)';
         setTimeout(() => {
           btn.textContent = orig;
           btn.style.background = '';
@@ -1564,16 +1583,29 @@
           btn.style.borderColor = '';
         }, 1800);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(done);
-      } else {
+      const fallbackCopy = () => {
+        let ok = false;
         const ta = document.createElement('textarea');
         ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
         document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        done();
+        try {
+          ta.select();
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        } finally {
+          ta.remove();
+        }
+        showFeedback(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showFeedback(true)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     }
 
@@ -1650,7 +1682,8 @@
         const cards = document.querySelectorAll('.gate-item');
         savedGates.forEach((st, i) => {
           if (!cards[i]) return;
-          cards[i].dataset.state = String((st + 2) % 3); // step back 1 so _origCycleGate sets exact state
+          const valid = [0, 1, 2].includes(st) ? st : 0;
+          cards[i].dataset.state = String((valid + 2) % 3); // step back 1 so _origCycleGate sets exact state
           _origCycleGate(cards[i]);
         });
       }
