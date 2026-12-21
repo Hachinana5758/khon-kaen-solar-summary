@@ -132,10 +132,12 @@
       <a href="#policy" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">มติใหม่ 75k</a>
       <a href="#dossier" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">สเปคทุกเจ้า</a>
       <a href="#savings" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ขายไฟ &amp; TOU</a>
+      <a href="#tco" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">คุ้ม 10–20 ปี</a>
       <a href="#roof" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ผังหลังคา</a>
       <a href="#prices" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">กราฟราคา</a>
       <a href="#scripts" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">แชท LINE</a>
       <a href="#roadmap" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ไทม์ไลน์</a>
+      <a href="#contract" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ตรวจสัญญา</a>
       <a href="#inspect" class="hover:text-[var(--ink)] whitespace-nowrap transition-colors">ตรวจรับงาน</a>
     </nav>
     <button onclick="window.print()" class="no-print inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border border-[var(--line)] bg-[var(--card)] hover:border-[var(--ink)] text-xs font-medium text-[var(--ink)] shrink-0 cursor-pointer transition-colors" aria-label="พิมพ์หรือบันทึกเป็น PDF">
@@ -177,6 +179,13 @@
               <div class="num text-lg sm:text-2xl font-bold text-[var(--accent)]">31 มี.ค.</div>
               <div class="text-xs text-[var(--muted)] mt-0.5">ปิดรับปี 2570</div>
             </div>
+          </div>
+
+          <div class="no-print pt-1 flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="copyFamilySummary(this)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--card)] hover:bg-[var(--accent)] text-xs font-semibold transition-colors cursor-pointer">
+              <span>คัดลอกสรุปส่งไลน์ให้คนในบ้าน</span>
+            </button>
+            <a href="#tco" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--ink)] text-xs font-medium text-[var(--ink)] transition-colors">ดูกราฟคุ้ม 10–20 ปี →</a>
           </div>
         </div>
 
@@ -468,6 +477,48 @@
         </div>
         <span id="gate-score" class="num text-xs font-semibold px-3 py-1 rounded-full bg-[var(--tint)] shrink-0">ผ่าน 0 / 3</span>
       </div>
+
+      <!-- Feature 2: Live PN Callback / Custom Quote Simulator -->
+      <div id="pn-sim-card" class="card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">จำลองคำตอบตอน PN Thailand โทรกลับ (เชื่อมกราฟ 10–20 ปีอัตโนมัติ)</h3>
+            <p class="text-xs text-[var(--muted)] mt-0.5">กรอกเงื่อนไขจริงที่ได้คุยกับเซลล์ เพื่อเทียบกับ Zodiac (฿5,250) แบบเรียลไทม์ค่ะ</p>
+          </div>
+          <span id="pn-sim-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-[var(--tint)] text-[var(--ink)] shrink-0">รอข้อมูลจริง</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <label class="space-y-1.5">
+            <span class="font-medium text-[var(--muted)] block">ค่าใช้จ่ายเพิ่มจริงของ PN (บาท)</span>
+            <input id="pn-extra" type="number" min="0" max="50000" step="500" value="0" oninput="updatePnSim()" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] font-semibold num focus:outline-none focus:border-[var(--ink)]" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="font-medium text-[var(--muted)] block">ประกัน Inverter Deye</span>
+            <select id="pn-warranty" onchange="updatePnSim()" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] font-medium focus:outline-none focus:border-[var(--ink)]">
+              <option value="5">5 ปี (มาตรฐาน)</option>
+              <option value="10">10 ปี (มีหนังสือยืนยัน)</option>
+            </select>
+          </label>
+          <label class="space-y-1.5">
+            <span class="font-medium text-[var(--muted)] block">รุ่น Inverter Deye</span>
+            <select id="pn-model" onchange="updatePnSim()" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] font-medium focus:outline-none focus:border-[var(--ink)]">
+              <option value="g05">G05 (20A รุ่นใหม่)</option>
+              <option value="old">รุ่นเก่า (13A)</option>
+            </select>
+          </label>
+          <label class="space-y-1.5">
+            <span class="font-medium text-[var(--muted)] block">ทีมดูแลโซนอีสาน / ขอนแก่น</span>
+            <select id="pn-team" onchange="updatePnSim()" class="w-full px-3 py-2 rounded-xl border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] font-medium focus:outline-none focus:border-[var(--ink)]">
+              <option value="pending">รอเช็ก</option>
+              <option value="yes">มีจริง</option>
+              <option value="no">ไม่มี</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="pn-sim-verdict" class="bg-[var(--bg)] border border-[var(--line)] rounded-xl px-4 py-3 text-xs sm:text-sm leading-relaxed text-[var(--ink)]"></div>
+      </div>
     </section>
 
     <!-- SECTION 3: POLICY SHIFT -->
@@ -711,6 +762,64 @@
       </div>
     </section>
 
+    <!-- FEATURE 1: 10–20 YEAR CUMULATIVE SAVINGS & TCO SIMULATOR -->
+    <section id="tco" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="kicker">05B · เทียบความคุ้มค่าระยะยาว 10–20 ปี</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">ผลตอบแทนสะสม Zodiac vs PN Thailand</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--line)] bg-[var(--card)] text-xs font-medium text-[var(--ink)] cursor-pointer select-none">
+          <input id="tco-inv-toggle" type="checkbox" checked onchange="renderTCO()" class="accent-[#231F1A]" />
+          <span>รวมค่าเปลี่ยน Inverter หลังหมดประกัน</span>
+        </label>
+      </div>
+
+      <div class="card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-2 font-semibold text-[var(--ink)]"><span class="w-4 h-1 rounded-full bg-[#231F1A] inline-block"></span>Zodiac (LONGi −0.35%/ปี · Huawei 10 ปี)</span>
+            <span class="inline-flex items-center gap-2 font-semibold text-[var(--sage)]"><span class="w-4 h-1 rounded-full bg-[#4A6B50] inline-block"></span>PN Thailand (RAPD −0.45%/ปี · <span id="tco-pn-wlbl">Deye 5 ปี</span>)</span>
+          </div>
+          <span class="num">คิดจากยอดประหยัด+ขายไฟล่าสุด: <strong id="tco-monthly-lbl" class="text-[var(--ink)]">฿1,427/ด.</strong></span>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg id="tco-svg" viewBox="0 0 680 260" class="w-full min-w-[460px] h-auto" role="img" aria-label="กราฟเส้นเปรียบเทียบผลตอบแทนสะสม 0 ถึง 20 ปี ระหว่าง Zodiac และ PN Thailand"></svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1">
+            <div class="text-[var(--muted)] font-medium">กำไรสุทธิสะสมปีที่ 10</div>
+            <div class="flex items-baseline justify-between gap-2 num pt-1">
+              <span class="font-semibold text-[var(--ink)]">Zodiac</span>
+              <span id="tco-z10" class="text-base font-bold text-[var(--ink)]">—</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 num">
+              <span class="font-semibold text-[var(--sage)]">PN Thailand</span>
+              <span id="tco-p10" class="text-base font-bold text-[var(--sage)]">—</span>
+            </div>
+          </div>
+          <div class="bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 space-y-1">
+            <div class="text-[var(--muted)] font-medium">กำไรสุทธิสะสมปีที่ 20</div>
+            <div class="flex items-baseline justify-between gap-2 num pt-1">
+              <span class="font-semibold text-[var(--ink)]">Zodiac</span>
+              <span id="tco-z20" class="text-base font-bold text-[var(--ink)]">—</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 num">
+              <span class="font-semibold text-[var(--sage)]">PN Thailand</span>
+              <span id="tco-p20" class="text-base font-bold text-[var(--sage)]">—</span>
+            </div>
+          </div>
+          <div id="tco-verdict-card" class="bg-[#F0F4EF] border border-[#CBD7C9] rounded-xl p-4 flex flex-col justify-center gap-1">
+            <div class="text-[var(--muted)] font-medium">สรุปผู้ชนะระยะยาว (20 ปี)</div>
+            <div id="tco-winner" class="text-base font-bold text-[var(--sage)]">—</div>
+            <div id="tco-note" class="text-[11px] text-[var(--muted)] leading-snug">สมมติค่าเปลี่ยน Huawei ~฿18,000 (ปี 12) และ Deye ~฿10,000 (ปี 7, 14 หรือปี 12)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 6: ROOFTOP DIAGRAM -->
     <section id="roof" class="space-y-4">
       <div>
@@ -844,6 +953,18 @@
 ขอบคุณค่ะ</pre>
         </div>
       </div>
+
+      <!-- Feature 4: 1-Click Family Summary LINE Card -->
+      <div class="card p-5 sm:p-6 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--tint)] text-[var(--accent)]">อัปเดตอัตโนมัติตามค่าที่ตั้งไว้</span>
+            <h3 class="text-base font-bold mt-1.5">สรุปสั้นส่งไลน์ให้คนในบ้าน</h3>
+          </div>
+          <button type="button" onclick="copyFamilySummary(this)" class="seg-btn border border-[var(--line)] bg-[var(--ink)] text-[var(--card)] hover:bg-[var(--accent)] shrink-0">คัดลอกสรุป</button>
+        </div>
+        <pre id="script-family" class="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-[var(--ink)] bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 m-0"></pre>
+      </div>
     </section>
 
     <!-- SECTION 09: REAL TIMELINE & MILESTONES -->
@@ -887,6 +1008,27 @@
             <p class="text-xs text-[var(--muted)] leading-relaxed">ยื่นขอเชื่อมต่อภายใน 31 ส.ค. · เชื่อมต่อสำเร็จ &amp; ยื่นใบกำกับภาษีภายใน 30 ก.ย. 2570</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 3: PEA CONTRACT REVIEW CHECKLIST (6 ITEMS) -->
+    <section id="contract" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="kicker">09B · ตรวจสัญญา กฟภ.</div>
+          <h2 class="display-title text-2xl sm:text-3xl mt-1">จุดห้ามหลุดก่อนเซ็นสัญญา (จำค่าอัตโนมัติ)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="contract-score" class="num text-xs font-semibold px-3 py-1 rounded-full bg-[var(--tint)]">ตรวจแล้ว 0 / 6</span>
+          <button type="button" onclick="resetContract()" class="seg-btn border border-[var(--line)] bg-[var(--card)]">ล้างค่า</button>
+        </div>
+      </div>
+
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="w-full h-2.5 bg-[var(--tint)] rounded-full overflow-hidden">
+          <div id="contract-bar" class="h-full bg-[var(--sage)] rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div id="contract-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
@@ -1565,6 +1707,16 @@
       try {
         localStorage.setItem('solar_calc', JSON.stringify({ solarKw, usage, selfPct, onPeakPct, ftRate: FT_RATE }));
       } catch (e) {}
+
+      window.lastCalc = {
+        baseBill,
+        normNet,
+        touNet,
+        bestNet: Math.min(normNet, touNet),
+        bestMonthlyBenefit,
+        bestLabel: diffTouVsNorm > 30 ? 'มิเตอร์ TOU' : 'มิเตอร์ปกติ'
+      };
+      if (typeof renderTCO === 'function') renderTCO();
     }
 
     // Copy LINE Script helper
@@ -1773,9 +1925,312 @@
       });
     }
 
+    // --- Feature 2: Live PN Callback / Custom Quote Simulator ---
+    const PN_SIM_KEY = 'solar_pn_sim';
+    let pnSim = { extra: 0, warranty: 5, model: 'g05', team: 'pending' };
+    try {
+      const savedPn = JSON.parse(localStorage.getItem(PN_SIM_KEY) || 'null');
+      if (savedPn && typeof savedPn === 'object') {
+        pnSim = {
+          extra: Math.max(0, Number(savedPn.extra) || 0),
+          warranty: savedPn.warranty === 10 ? 10 : 5,
+          model: savedPn.model === 'old' ? 'old' : 'g05',
+          team: ['yes', 'no', 'pending'].includes(savedPn.team) ? savedPn.team : 'pending'
+        };
+      }
+    } catch (e) {}
+
+    function applyPnSimInputs() {
+      const ex = document.getElementById('pn-extra');
+      const wr = document.getElementById('pn-warranty');
+      const md = document.getElementById('pn-model');
+      const tm = document.getElementById('pn-team');
+      if (ex) ex.value = pnSim.extra;
+      if (wr) wr.value = String(pnSim.warranty);
+      if (md) md.value = pnSim.model;
+      if (tm) tm.value = pnSim.team;
+    }
+
+    function updatePnSim() {
+      const ex = document.getElementById('pn-extra');
+      const wr = document.getElementById('pn-warranty');
+      const md = document.getElementById('pn-model');
+      const tm = document.getElementById('pn-team');
+      pnSim = {
+        extra: Math.max(0, Math.min(50000, parseFloat(ex ? ex.value : '0') || 0)),
+        warranty: wr && wr.value === '10' ? 10 : 5,
+        model: md && md.value === 'old' ? 'old' : 'g05',
+        team: tm && ['yes', 'no', 'pending'].includes(tm.value) ? tm.value : 'pending'
+      };
+      try { localStorage.setItem(PN_SIM_KEY, JSON.stringify(pnSim)); } catch (e) {}
+
+      const badge = document.getElementById('pn-sim-badge');
+      const verdict = document.getElementById('pn-sim-verdict');
+      const card = document.getElementById('pn-sim-card');
+      const diff = 5250 - pnSim.extra;
+
+      let status = 'pending';
+      if (pnSim.model === 'old' || pnSim.team === 'no' || pnSim.extra >= 5250) {
+        status = 'zodiac';
+      } else if (pnSim.team === 'yes' && pnSim.model === 'g05' && pnSim.extra < 5250) {
+        status = 'pn';
+      }
+
+      if (badge && verdict && card) {
+        if (status === 'zodiac') {
+          badge.textContent = 'แนะนำ Zodiac คุ้มกว่า';
+          badge.style.background = 'var(--ink)';
+          badge.style.color = 'var(--card)';
+          card.style.borderColor = 'var(--accent)';
+          const reasons = [];
+          if (pnSim.extra >= 5250) reasons.push(`ค่าใช้จ่ายจริง PN (฿${fmt(pnSim.extra)}) ไม่ถูกกว่า Zodiac (฿5,250)`);
+          if (pnSim.model === 'old') reasons.push('ได้ Deye รุ่นเก่า 13A');
+          if (pnSim.team === 'no') reasons.push('ไม่มีทีมดูแลโซนอีสาน');
+          verdict.innerHTML = `<strong class="text-[var(--accent)]">ฟันธงจากข้อมูลจริง:</strong> อยู่กับ <strong>Zodiac (฿5,250)</strong> คุ้มกว่าค่ะ — ${reasons.join(' · ')} ได้ Huawei + LONGi X10 ประกันยาวกว่าด้วย`;
+        } else if (status === 'pn') {
+          badge.textContent = `PN ถูกกว่า ฿${fmt(diff)}`;
+          badge.style.background = 'var(--sage)';
+          badge.style.color = 'var(--card)';
+          card.style.borderColor = 'var(--sage)';
+          verdict.innerHTML = `<strong class="text-[var(--sage)]">ฟันธงจากข้อมูลจริง:</strong> <strong>PN Thailand (฿${fmt(pnSim.extra)})</strong> ผ่านเงื่อนไขหลักค่ะ ประหยัดกว่าราคาแรกของ Zodiac ฿${fmt(diff)} (ลองเช็กกราฟ 10–20 ปีด้านล่างประกอบเรื่องประกัน Deye ${pnSim.warranty} ปีนะคะ)`;
+        } else {
+          badge.textContent = 'รอข้อมูลจริง';
+          badge.style.background = 'var(--tint)';
+          badge.style.color = 'var(--ink)';
+          card.style.borderColor = 'var(--line)';
+          verdict.innerHTML = `<strong>สถานะ:</strong> คงสิทธิ์ <strong>Zodiac (฿5,250)</strong> ไว้ก่อนค่ะ เมื่อ PN แจ้งค่าใช้จ่ายจริง (ตอนนี้ ฿${fmt(pnSim.extra)}) · รุ่น ${pnSim.model === 'g05' ? 'G05 (20A)' : '13A'} · ประกัน ${pnSim.warranty} ปี ระบบจะเทียบให้ทันที`;
+        }
+      }
+      renderTCO();
+    }
+
+    // --- Feature 1: 10–20 Year Cumulative Savings & TCO Simulator ---
+    let lastTcoSummary = { z10: 0, p10: 0, z20: 0, p20: 0, winner20: 'Zodiac', diff20: 0 };
+
+    function renderTCO() {
+      const svg = document.getElementById('tco-svg');
+      if (!svg) return;
+      const calc = window.lastCalc || { baseBill: 2068, bestNet: 641, bestMonthlyBenefit: 1427, bestLabel: 'มิเตอร์ปกติ' };
+      const monthly = calc.bestMonthlyBenefit || 1427;
+      const incInv = document.getElementById('tco-inv-toggle') ? document.getElementById('tco-inv-toggle').checked : true;
+
+      const mLbl = document.getElementById('tco-monthly-lbl');
+      const wLbl = document.getElementById('tco-pn-wlbl');
+      if (mLbl) mLbl.textContent = `฿${fmt(monthly)}/ด.`;
+      if (wLbl) wLbl.textContent = `Deye ${pnSim.warranty} ปี`;
+
+      const zSeries = [-5250];
+      const pSeries = [-pnSim.extra];
+      let zCum = -5250;
+      let pCum = -pnSim.extra;
+      const zMarkers = [];
+      const pMarkers = [];
+
+      for (let yr = 1; yr <= 20; yr++) {
+        const zSave = monthly * 12 * Math.pow(1 - 0.0035, yr - 1);
+        const pSave = monthly * 12 * Math.pow(1 - 0.0045, yr - 1);
+        zCum += zSave;
+        pCum += pSave;
+        if (incInv && yr === 12) {
+          zCum -= 18000;
+          zMarkers.push({ yr, label: 'เปลี่ยน Huawei ~18k' });
+        }
+        if (incInv) {
+          if (pnSim.warranty === 5 && (yr === 7 || yr === 14)) {
+            pCum -= 10000;
+            pMarkers.push({ yr, label: `เปลี่ยน Deye ~10k` });
+          } else if (pnSim.warranty === 10 && yr === 12) {
+            pCum -= 10000;
+            pMarkers.push({ yr, label: 'เปลี่ยน Deye ~10k' });
+          }
+        }
+        zSeries.push(zCum);
+        pSeries.push(pCum);
+      }
+
+      const z10 = zSeries[10], p10 = pSeries[10];
+      const z20 = zSeries[20], p20 = pSeries[20];
+      const winner20 = z20 >= p20 ? 'Zodiac' : 'PN Thailand';
+      const diff20 = Math.abs(z20 - p20);
+      lastTcoSummary = { z10, p10, z20, p20, winner20, diff20 };
+
+      document.getElementById('tco-z10').textContent = `฿${fmt(z10)}`;
+      document.getElementById('tco-p10').textContent = `฿${fmt(p10)}`;
+      document.getElementById('tco-z20').textContent = `฿${fmt(z20)}`;
+      document.getElementById('tco-p20').textContent = `฿${fmt(p20)}`;
+      const wEl = document.getElementById('tco-winner');
+      const vCard = document.getElementById('tco-verdict-card');
+      const nEl = document.getElementById('tco-note');
+      if (wEl && vCard) {
+        if (diff20 < 2000) {
+          wEl.textContent = 'สูสีมาก (ต่าง < ฿2,000)';
+          wEl.style.color = 'var(--ink)';
+          vCard.style.borderColor = 'var(--line)';
+          vCard.style.background = 'var(--bg)';
+        } else if (winner20 === 'Zodiac') {
+          wEl.textContent = `Zodiac นำ +฿${fmt(diff20)}`;
+          wEl.style.color = 'var(--ink)';
+          vCard.style.borderColor = 'var(--ink)';
+          vCard.style.background = 'var(--bg)';
+        } else {
+          wEl.textContent = `PN Thailand นำ +฿${fmt(diff20)}`;
+          wEl.style.color = 'var(--sage)';
+          vCard.style.borderColor = 'var(--sage)';
+          vCard.style.background = '#F0F4EF';
+        }
+      }
+      if (nEl) {
+        nEl.textContent = incInv
+          ? `รวมค่าเปลี่ยน Inverter: Huawei ~฿18,000 (ปี 12) · Deye ~฿10,000 (${pnSim.warranty === 5 ? 'ปี 7, 14' : 'ปี 12'})`
+          : 'ไม่รวมค่าเปลี่ยน Inverter (คิดเฉพาะค่าไฟที่ประหยัด + ขายไฟ หักส่วนต่างวันแรก)';
+      }
+
+      // Draw crisp SVG line chart
+      const W = 680, H = 260, padL = 62, padR = 24, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minV = Math.min(0, ...zSeries, ...pSeries);
+      const maxRaw = Math.max(100000, ...zSeries, ...pSeries);
+      const maxV = Math.ceil(maxRaw / 50000) * 50000;
+      const xOf = (yr) => padL + (yr / 20) * plotW;
+      const yOf = (val) => padT + plotH - ((val - minV) / (maxV - minV)) * plotH;
+
+      let grid = '';
+      const step = maxV <= 250000 ? 50000 : 100000;
+      for (let v = 0; v <= maxV; v += step) {
+        const y = yOf(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2DACB" stroke-width="1" stroke-dasharray="3 3" />`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#6C6358">฿${v === 0 ? '0' : (v / 1000) + 'k'}</text>`;
+      }
+      for (let yr = 0; yr <= 20; yr += 5) {
+        const x = xOf(yr);
+        grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#6C6358">ปี ${yr}</text>`;
+      }
+
+      let replLines = '';
+      if (incInv) {
+        const years = pnSim.warranty === 5 ? [7, 12, 14] : [12];
+        years.forEach((yr) => {
+          const x = xOf(yr);
+          replLines += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#A05B3E" stroke-width="1" stroke-dasharray="2 3" opacity="0.45" />`;
+          replLines += `<text x="${x}" y="${padT - 6}" text-anchor="middle" font-size="9.5" fill="#A05B3E">${yr === 12 ? (pnSim.warranty === 10 ? 'เปลี่ยนปี 12' : 'HW ปี 12') : 'DY ปี ' + yr}</text>`;
+        });
+      }
+
+      const zPts = zSeries.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+      const pPts = pSeries.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#CFC5B4" stroke-width="1.2" />
+        <line x1="${padL}" y1="${yOf(0)}" x2="${W - padR}" y2="${yOf(0)}" stroke="#231F1A" stroke-width="1" opacity="0.3" />
+        ${grid}
+        ${replLines}
+        <polyline points="${pPts}" fill="none" stroke="#4A6B50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+        <polyline points="${zPts}" fill="none" stroke="#231F1A" stroke-width="2.5" stroke-dasharray="6 3" stroke-linejoin="round" stroke-linecap="round" />
+        <circle cx="${xOf(10)}" cy="${yOf(z10)}" r="3.5" fill="#231F1A" />
+        <circle cx="${xOf(10)}" cy="${yOf(p10)}" r="3.5" fill="#4A6B50" />
+        <circle cx="${xOf(20)}" cy="${yOf(z20)}" r="4.5" fill="#231F1A" />
+        <circle cx="${xOf(20)}" cy="${yOf(p20)}" r="4.5" fill="#4A6B50" />
+      `;
+
+      updateFamilySummary();
+    }
+
+    // --- Feature 3: PEA Contract Review Checklist (6 items, localStorage) ---
+    const contractItems = [
+      { title: 'งวดชำระเงิน & รัฐจ่ายตรง 75,000 บ.', desc: 'ระบุชัดว่าลูกค้าไม่ต้องสำรองจ่ายก้อน 75k บ.' },
+      { title: 'เงื่อนไขดูแล 3-3-3 ครบถ้วน', desc: 'ประกันงานติดตั้ง / อัคคีภัย / ล้างแผงฟรี 3 ปี' },
+      { title: 'รับผิดชอบหลังคา CPAC รั่วซึม', desc: 'ระบุระยะเวลารับประกัน & วันเข้าซ่อมเมื่อเกิดปัญหา' },
+      { title: 'รุ่นอุปกรณ์ตรงสเปก + มอก.', desc: 'ระบุรุ่น Inverter/แผงเต็ม และแนบใบรับรอง มอก.61730-2-2567' },
+      { title: 'กำหนดเสร็จ & ค่าปรับล่าช้า', desc: 'เสร็จทัน 31 ส.ค. / 30 ก.ย. 2570 พร้อมเงื่อนไขค่าปรับ' },
+      { title: 'ยกเลิกสัญญา & กรรมสิทธิ์อุปกรณ์', desc: 'ขั้นตอนยกเลิก คืนเงินมัดจำ และกรรมสิทธิ์หลังติดตั้ง' }
+    ];
+    let contractState = [];
+    try {
+      contractState = JSON.parse(localStorage.getItem('solar_contract') || '[]');
+    } catch (e) {}
+    if (!Array.isArray(contractState) || contractState.length !== contractItems.length) {
+      contractState = contractItems.map(() => false);
+    }
+
+    function renderContract() {
+      const done = contractState.filter(Boolean).length;
+      const sc = document.getElementById('contract-score');
+      const bar = document.getElementById('contract-bar');
+      const grid = document.getElementById('contract-grid');
+      if (sc) sc.textContent = `ตรวจแล้ว ${done} / ${contractItems.length}`;
+      if (bar) bar.style.width = `${Math.round((done / contractItems.length) * 100)}%`;
+      if (!grid) return;
+      grid.innerHTML = contractItems.map((item, i) => `
+        <button type="button" onclick="toggleContract(${i})" class="text-left p-4 rounded-xl border transition-all cursor-pointer ${
+          contractState[i]
+            ? 'bg-[#F0F4EF] border-[var(--sage)]'
+            : 'bg-[var(--bg)] border-[var(--line)] hover:border-[var(--ink)]'
+        }">
+          <div class="flex items-start gap-2.5">
+            <span class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 ${
+              contractState[i]
+                ? 'bg-[var(--sage)] border-[var(--sage)] text-[var(--card)]'
+                : 'border-[var(--muted)] text-transparent'
+            }">✓</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold ${contractState[i] ? 'text-[var(--sage)] line-through opacity-85' : 'text-[var(--ink)]'}">${item.title}</div>
+              <div class="text-xs text-[var(--muted)] mt-0.5 leading-snug">${item.desc}</div>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function toggleContract(idx) {
+      contractState[idx] = !contractState[idx];
+      try { localStorage.setItem('solar_contract', JSON.stringify(contractState)); } catch (e) {}
+      renderContract();
+    }
+
+    function resetContract() {
+      contractState = contractItems.map(() => false);
+      try { localStorage.setItem('solar_contract', JSON.stringify(contractState)); } catch (e) {}
+      renderContract();
+    }
+
+    // --- Feature 4: 1-Click Family Summary Copy ---
+    function buildFamilySummaryText() {
+      const calc = window.lastCalc || { baseBill: 2068, bestNet: 641, bestMonthlyBenefit: 1427, bestLabel: 'มิเตอร์ปกติ' };
+      const { z10, p10, z20, p20, winner20, diff20 } = lastTcoSummary;
+      const pnLabel = pnSim.extra === 0 ? '฿0' : `฿${fmt(pnSim.extra)}`;
+      let statusLine = 'คงสิทธิ์ Zodiac ไว้ก่อน ระหว่างรอ PN โทรยืนยันเงื่อนไขค่ะ';
+      if (pnSim.model === 'old' || pnSim.team === 'no' || pnSim.extra >= 5250) {
+        statusLine = 'แนะนำเลือก Zodiac (฿5,250) ได้ Huawei + LONGi + ทีมในพื้นที่ค่ะ';
+      } else if (pnSim.team === 'yes' && pnSim.model === 'g05') {
+        statusLine = `PN ผ่านเงื่อนไขหลักแล้ว (ถูกกว่า ฿${fmt(5250 - pnSim.extra)}) พร้อมเทียบตัดสินใจสุดท้ายค่ะ`;
+      }
+      return [
+        `สรุปแผนโซลาร์เซลล์ 3 kW บ้านขอนแก่น (โครงการ กฟภ. 75,000 บ.)`,
+        `• ค่าไฟปัจจุบัน ~฿${fmt(calc.baseBill)}/ด. → หลังติดเหลือ ~฿${fmt(calc.bestNet)}/ด. (${calc.bestLabel} · คุ้ม ~฿${fmt(calc.bestMonthlyBenefit)}/ด.)`,
+        `• Zodiac (Huawei + LONGi X10): จ่ายสุทธิ ฿5,250 (ล็อกสิทธิ์แล้ว)`,
+        `• PN Thailand (Deye ${pnSim.model === 'g05' ? 'G05' : '13A'} ${pnSim.warranty} ปี + RAPD): จ่ายสุทธิ ${pnLabel}`,
+        `• ผลตอบแทนสะสม: 10 ปี (Zodiac ฿${fmt(z10)} vs PN ฿${fmt(p10)}) · 20 ปี ${winner20} นำ ~฿${fmt(diff20)}`,
+        `• สถานะตอนนี้: ${statusLine}`
+      ].join('\n');
+    }
+
+    function updateFamilySummary() {
+      const pre = document.getElementById('script-family');
+      if (pre) pre.textContent = buildFamilySummaryText();
+    }
+
+    function copyFamilySummary(btn) {
+      updateFamilySummary();
+      copyScript('script-family', btn);
+    }
+
+    applyPnSimInputs();
     renderDossier('3kw');
     updateSavings();
+    updatePnSim();
     renderChart('3kw');
+    renderContract();
     renderInspect();
     updateCountdowns();
   </script>
